@@ -88,7 +88,37 @@ evaluar. Hardware, tiempo y curvas: [`d4/training/train_log.json`](d4/training/t
 
 ### Resultados (`results_d4/summary.md`)
 
-RESULTADOS_PENDIENTES
+Colab, Tesla T4, fp32. Adaptador cargado **desde Hugging Face**, commit `0de62cd` (queda en
+`results_d4/*/run_meta.json`). Mismo criterio de correcto que en D1–D3.
+
+| Sistema | 50 D1 | 50 D2 | 50 nuevos D4 | 150 estados [IC 95 %] | llamadas/estado | s/estado |
+|---|---:|---:|---:|---:|---:|---:|
+| D1: B0 prompt directo (baseline) | 28 % | 40 % | 42 % | 36,7 % [29–45] | 1 | 0,39 |
+| D2: S2 descomposición | 48 % | 58 % | 48 % | 51,3 % [43–59] | 5,2 | 0,37 |
+| D3: agentes + recuperación + Verificador | 74 % | 80 % | 84 % | 79,3 % [72–85] | 52,2 | 6,03 |
+| **D4: Analista ajustado (LoRA)** | **80 %** | **84 %** | **90 %** | **84,7 % [78–90]** | 7,0 | 0,35 |
+| *Control:* el mismo sistema con el Analista base | 36 % | 52 % | 50 % | 46,0 % [38–54] | 7,0 | 0,97 |
+| H sin modelo (ignora tipos) | 54 % | 76 % | 66 % | 65,3 % [57–72] | 0 | 0 |
+
+- **Efecto de los pesos (control vs ajustado, mismo sistema y prompt):** el ajustado gana 63 estados
+  y pierde 5 (McNemar p = 7,7·10⁻¹⁴); en los 50 estados nuevos del D4 gana 21 y pierde 1 (p = 1,1·10⁻⁵).
+- **El Analista solo** (196 pares, con la pregunta del sistema, que no está en los datos): base
+  63/196 (32,1 %, por debajo de responder siempre ×1, que da 61,2 %); **ajustado 190/196 (96,9 %)**.
+  Por multiplicador real: ×2 31/36, ×1 120/120, ×½ 33/34, ×0 6/6. En los 150 estados, el 97,7 % de
+  sus hechos son correctos (control 40,2 %; D3 leyendo la nota 91,0 %).
+- **Frente al D3:** gana 14 y pierde 6 (p = 0,115, no significativo), sin nota ni Verificador:
+  7 llamadas por estado en vez de 52 y 0,35 s en vez de 6 s. Frente a H: 39/10 (p = 3,9·10⁻⁵).
+- **Entrenamiento:** 369 pasos en 40,3 min en una Tesla T4. La pérdida de validación bajó de 1,66
+  a 0,046, y la exactitud en las redacciones de validación subió de 17,9 % a 94,6 %
+  ([`d4/training/loss_curve.png`](d4/training/loss_curve.png)).
+- **Caso de fallo:** `holdout:11`, traza en
+  [`traces/d4_fail_holdout11_agents_ft.json`](traces/d4_fail_holdout11_agents_ft.json). El Analista
+  ajustado dice Electric→Water "not very effective" (Gen I ×2) con P = 0,43 (en los hechos que
+  aprendió supera 0,99). Thunder queda con score 42 en vez de 168 y el sistema elige Psybeam. Es uno de los 6 pares que
+  el adaptador no fijó, y como Thunder/Thunderbolt contra Water es frecuente, causa 5 de los 23
+  fallos. Los otros 16 fallos son del Coordinador, que sigue con el modelo base: 8 por plan incompleto y 8 por apartarse del
+  máximo de la calculadora (ejemplo con traza: `traces/d4_fail_holdout14_*.json`).
+- **Trazas del video:** `traces/d4_seed753190_agents_{memory,ft}.json` (estado nuevo, semilla 753190).
 
 ### Reproducir lo que muestra el video
 

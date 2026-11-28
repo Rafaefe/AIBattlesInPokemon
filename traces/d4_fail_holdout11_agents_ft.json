@@ -1,0 +1,399 @@
+{
+  "state": "holdout11",
+  "system": "agents_ft",
+  "source": "results_d4/holdout/traces/agents_ft.jsonl (d4.evaluate)",
+  "case": {
+    "case_id": 11,
+    "player_hp_percent": 46,
+    "player_speed": 56,
+    "player_types": [
+      "Bug"
+    ],
+    "enemy_hp_percent": 76,
+    "enemy_speed": 103,
+    "enemy_types": [
+      "Water"
+    ],
+    "moves": [
+      {
+        "name": "Blizzard",
+        "type": "Ice",
+        "power": 120,
+        "accuracy": 90,
+        "pp": 35
+      },
+      {
+        "name": "Thunder",
+        "type": "Electric",
+        "power": 120,
+        "accuracy": 70,
+        "pp": 8
+      },
+      {
+        "name": "BubbleBeam",
+        "type": "Water",
+        "power": 65,
+        "accuracy": 100,
+        "pp": 31
+      },
+      {
+        "name": "Psybeam",
+        "type": "Psychic",
+        "power": 65,
+        "accuracy": 100,
+        "pp": 19
+      }
+    ]
+  },
+  "reference_action": "MOVE_2",
+  "reference_scores": [
+    54.0,
+    168.0,
+    32.5,
+    65.0
+  ],
+  "action": "MOVE_4",
+  "analyst_model": "Qwen/Qwen2.5-1.5B-Instruct + LoRA rafaefe/qwen2.5-1.5b-gen1-type-analyst-lora",
+  "facts": [
+    {
+      "attack": "Ice",
+      "defend": "Water",
+      "decision": "ANSWER",
+      "query": null,
+      "passage_title": null,
+      "passage": null,
+      "line": null,
+      "line_probs": null,
+      "answer": "not very effective",
+      "multiplier": 0.5,
+      "move": "MOVE_1",
+      "revisions": 0,
+      "verified": null
+    },
+    {
+      "attack": "Electric",
+      "defend": "Water",
+      "decision": "ANSWER",
+      "query": null,
+      "passage_title": null,
+      "passage": null,
+      "line": null,
+      "line_probs": null,
+      "answer": "not very effective",
+      "multiplier": 0.5,
+      "move": "MOVE_2",
+      "revisions": 0,
+      "verified": null
+    },
+    {
+      "attack": "Water",
+      "defend": "Water",
+      "decision": "ANSWER",
+      "query": null,
+      "passage_title": null,
+      "passage": null,
+      "line": null,
+      "line_probs": null,
+      "answer": "not very effective",
+      "multiplier": 0.5,
+      "move": "MOVE_3",
+      "revisions": 0,
+      "verified": null
+    },
+    {
+      "attack": "Psychic",
+      "defend": "Water",
+      "decision": "ANSWER",
+      "query": null,
+      "passage_title": null,
+      "passage": null,
+      "line": null,
+      "line_probs": null,
+      "answer": "normal damage",
+      "multiplier": 1.0,
+      "move": "MOVE_4",
+      "revisions": 0,
+      "verified": null
+    }
+  ],
+  "prompts": {
+    "coordinator": {
+      "file": "d3/prompts/coordinator.v2.md",
+      "version": "v2",
+      "sha256": "aa1ba117fd58"
+    },
+    "analyst": {
+      "file": "d3/prompts/analyst.v3.md",
+      "version": "v3",
+      "sha256": "b0f20388d5aa"
+    },
+    "verifier": {
+      "file": "d3/prompts/verifier.v2.md",
+      "version": "v2",
+      "sha256": "6f31349eb680"
+    }
+  },
+  "messages": [
+    {
+      "step": 1,
+      "from": "environment",
+      "to": "coordinator",
+      "kind": "handoff",
+      "content": {
+        "state": "PLAYER\nHP: 46%\nTypes: Bug\nSpeed: 56\n\nOPPONENT\nHP: 76%\nTypes: Water\nSpeed: 103\n\nAVAILABLE MOVES\nMOVE_1: Blizzard | Type=Ice | Power=120 | Accuracy=90% | PP=35\nMOVE_2: Thunder | Type=Electric | Power=120 | Accuracy=70% | PP=8\nMOVE_3: BubbleBeam | Type=Water | Power=65 | Accuracy=100% | PP=31\nMOVE_4: Psybeam | Type=Psychic | Power=65 | Accuracy=100% | PP=19"
+      }
+    },
+    {
+      "step": 2,
+      "from": "coordinator",
+      "to": "coordinator",
+      "kind": "llm",
+      "content": {
+        "template": "plan",
+        "output": "PLAN: Blizzard, BubbleBeam, Psybeam"
+      }
+    },
+    {
+      "step": 3,
+      "from": "coordinator",
+      "to": "coordinator",
+      "kind": "note",
+      "content": "plan unreadable -> analyze all moves"
+    },
+    {
+      "step": 4,
+      "from": "coordinator",
+      "to": "analyst",
+      "kind": "handoff",
+      "content": {
+        "move": "MOVE_1",
+        "attack": "Ice",
+        "defend": "Water"
+      }
+    },
+    {
+      "step": 5,
+      "from": "analyst",
+      "to": "analyst",
+      "kind": "llm",
+      "content": {
+        "template": "answer_memory",
+        "output": "not very effective",
+        "probs": {
+          "super effective": 0.0005,
+          "normal damage": 0.0005,
+          "not very effective": 0.999,
+          "no effect": 0.0
+        }
+      }
+    },
+    {
+      "step": 6,
+      "from": "analyst",
+      "to": "coordinator",
+      "kind": "handoff",
+      "content": {
+        "move": "MOVE_1",
+        "attack": "Ice",
+        "defend": "Water",
+        "answer": "not very effective",
+        "multiplier": 0.5,
+        "verified": null,
+        "revisions": 0
+      }
+    },
+    {
+      "step": 7,
+      "from": "coordinator",
+      "to": "analyst",
+      "kind": "handoff",
+      "content": {
+        "move": "MOVE_2",
+        "attack": "Electric",
+        "defend": "Water"
+      }
+    },
+    {
+      "step": 8,
+      "from": "analyst",
+      "to": "analyst",
+      "kind": "llm",
+      "content": {
+        "template": "answer_memory",
+        "output": "not very effective",
+        "probs": {
+          "super effective": 0.2727,
+          "normal damage": 0.1455,
+          "not very effective": 0.4305,
+          "no effect": 0.1514
+        }
+      }
+    },
+    {
+      "step": 9,
+      "from": "analyst",
+      "to": "coordinator",
+      "kind": "handoff",
+      "content": {
+        "move": "MOVE_2",
+        "attack": "Electric",
+        "defend": "Water",
+        "answer": "not very effective",
+        "multiplier": 0.5,
+        "verified": null,
+        "revisions": 0
+      }
+    },
+    {
+      "step": 10,
+      "from": "coordinator",
+      "to": "analyst",
+      "kind": "handoff",
+      "content": {
+        "move": "MOVE_3",
+        "attack": "Water",
+        "defend": "Water"
+      }
+    },
+    {
+      "step": 11,
+      "from": "analyst",
+      "to": "analyst",
+      "kind": "llm",
+      "content": {
+        "template": "answer_memory",
+        "output": "not very effective",
+        "probs": {
+          "super effective": 0.0008,
+          "normal damage": 0.0015,
+          "not very effective": 0.9977,
+          "no effect": 0.0001
+        }
+      }
+    },
+    {
+      "step": 12,
+      "from": "analyst",
+      "to": "coordinator",
+      "kind": "handoff",
+      "content": {
+        "move": "MOVE_3",
+        "attack": "Water",
+        "defend": "Water",
+        "answer": "not very effective",
+        "multiplier": 0.5,
+        "verified": null,
+        "revisions": 0
+      }
+    },
+    {
+      "step": 13,
+      "from": "coordinator",
+      "to": "analyst",
+      "kind": "handoff",
+      "content": {
+        "move": "MOVE_4",
+        "attack": "Psychic",
+        "defend": "Water"
+      }
+    },
+    {
+      "step": 14,
+      "from": "analyst",
+      "to": "analyst",
+      "kind": "llm",
+      "content": {
+        "template": "answer_memory",
+        "output": "normal damage",
+        "probs": {
+          "super effective": 0.0,
+          "normal damage": 1.0,
+          "not very effective": 0.0,
+          "no effect": 0.0
+        }
+      }
+    },
+    {
+      "step": 15,
+      "from": "analyst",
+      "to": "coordinator",
+      "kind": "handoff",
+      "content": {
+        "move": "MOVE_4",
+        "attack": "Psychic",
+        "defend": "Water",
+        "answer": "normal damage",
+        "multiplier": 1.0,
+        "verified": null,
+        "revisions": 0
+      }
+    },
+    {
+      "step": 16,
+      "from": "coordinator",
+      "to": "calculator",
+      "kind": "tool_call",
+      "content": {
+        "effectiveness": {
+          "MOVE_1": 0.5,
+          "MOVE_2": 0.5,
+          "MOVE_3": 0.5,
+          "MOVE_4": 1.0
+        }
+      }
+    },
+    {
+      "step": 17,
+      "from": "calculator",
+      "to": "coordinator",
+      "kind": "tool_result",
+      "content": [
+        {
+          "action": "MOVE_1",
+          "name": "Blizzard",
+          "score": 54.0
+        },
+        {
+          "action": "MOVE_2",
+          "name": "Thunder",
+          "score": 42.0
+        },
+        {
+          "action": "MOVE_3",
+          "name": "BubbleBeam",
+          "score": 32.5
+        },
+        {
+          "action": "MOVE_4",
+          "name": "Psybeam",
+          "score": 65.0
+        }
+      ]
+    },
+    {
+      "step": 18,
+      "from": "coordinator",
+      "to": "coordinator",
+      "kind": "llm",
+      "content": {
+        "template": "final",
+        "output": "MOVE_4",
+        "probs": {
+          "MOVE_1": 0.0309,
+          "MOVE_2": 0.0128,
+          "MOVE_3": 0.0472,
+          "MOVE_4": 0.9091
+        }
+      }
+    },
+    {
+      "step": 19,
+      "from": "coordinator",
+      "to": "environment",
+      "kind": "stop",
+      "content": {
+        "action": "MOVE_4"
+      }
+    }
+  ]
+}

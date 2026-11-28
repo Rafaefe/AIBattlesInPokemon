@@ -136,7 +136,7 @@ def macros(results: Path = ROOT / "results_d4", train_log: Path = ROOT / "d4" / 
     checked = [r for r in rows if r["agrees"] in ("yes", "no")]
     m["nHand"] = str(len(rows))
     m["nHandChecked"] = str(len(checked))
-    m["nHandAgree"] = str(sum(r["agrees"] == "yes" for r in checked))
+    m["nHandAgree"] = str(sum(r["agrees"] == "yes" for r in checked)) if checked else "\ph{pendiente}"
     return m
 
 

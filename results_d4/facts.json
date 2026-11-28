@@ -1,0 +1,3326 @@
+{
+  "prompt": {
+    "file": "d3/prompts/analyst.v3.md",
+    "version": "v3",
+    "sha256": "b0f20388d5aa"
+  },
+  "pairs": 196,
+  "models": {
+    "base": {
+      "correct": 63,
+      "accuracy_pct": 32.1,
+      "by_true_multiplier": {
+        "x0": "0/6",
+        "x0.5": "9/34",
+        "x1": "52/120",
+        "x2": "2/36"
+      },
+      "answers": {
+        "normal damage": 97,
+        "not very effective": 89,
+        "super effective": 9,
+        "no effect": 1
+      },
+      "wrong": [
+        "Normal->Psychic: 'not very effective' (Gen I x1)",
+        "Normal->Rock: 'normal damage' (Gen I x0.5)",
+        "Normal->Ghost: 'normal damage' (Gen I x0)",
+        "Fire->Fire: 'normal damage' (Gen I x0.5)",
+        "Fire->Water: 'super effective' (Gen I x0.5)",
+        "Fire->Grass: 'normal damage' (Gen I x2)",
+        "Fire->Electric: 'super effective' (Gen I x1)",
+        "Fire->Ice: 'not very effective' (Gen I x2)",
+        "Fire->Psychic: 'not very effective' (Gen I x1)",
+        "Fire->Bug: 'normal damage' (Gen I x2)",
+        "Fire->Rock: 'normal damage' (Gen I x0.5)",
+        "Fire->Ghost: 'not very effective' (Gen I x1)",
+        "Water->Water: 'normal damage' (Gen I x0.5)",
+        "Water->Grass: 'normal damage' (Gen I x0.5)",
+        "Water->Electric: 'not very effective' (Gen I x1)",
+        "Water->Ice: 'super effective' (Gen I x1)",
+        "Water->Ground: 'normal damage' (Gen I x2)",
+        "Water->Psychic: 'not very effective' (Gen I x1)",
+        "Water->Rock: 'normal damage' (Gen I x2)",
+        "Water->Ghost: 'not very effective' (Gen I x1)",
+        "Grass->Fire: 'super effective' (Gen I x0.5)",
+        "Grass->Water: 'normal damage' (Gen I x2)",
+        "Grass->Grass: 'normal damage' (Gen I x0.5)",
+        "Grass->Electric: 'super effective' (Gen I x1)",
+        "Grass->Ice: 'not very effective' (Gen I x1)",
+        "Grass->Poison: 'normal damage' (Gen I x0.5)",
+        "Grass->Ground: 'not very effective' (Gen I x2)",
+        "Grass->Flying: 'normal damage' (Gen I x0.5)",
+        "Grass->Psychic: 'not very effective' (Gen I x1)",
+        "Grass->Bug: 'normal damage' (Gen I x0.5)",
+        "Grass->Rock: 'normal damage' (Gen I x2)",
+        "Grass->Ghost: 'not very effective' (Gen I x1)",
+        "Electric->Fire: 'super effective' (Gen I x1)",
+        "Electric->Grass: 'super effective' (Gen I x0.5)",
+        "Electric->Electric: 'normal damage' (Gen I x0.5)",
+        "Electric->Ice: 'not very effective' (Gen I x1)",
+        "Electric->Ground: 'not very effective' (Gen I x0)",
+        "Electric->Flying: 'normal damage' (Gen I x2)",
+        "Electric->Psychic: 'not very effective' (Gen I x1)",
+        "Electric->Ghost: 'not very effective' (Gen I x1)",
+        "Ice->Fire: 'not very effective' (Gen I x1)",
+        "Ice->Grass: 'not very effective' (Gen I x2)",
+        "Ice->Electric: 'not very effective' (Gen I x1)",
+        "Ice->Ice: 'normal damage' (Gen I x0.5)",
+        "Ice->Fighting: 'not very effective' (Gen I x1)",
+        "Ice->Poison: 'not very effective' (Gen I x1)",
+        "Ice->Ground: 'not very effective' (Gen I x2)",
+        "Ice->Flying: 'not very effective' (Gen I x2)",
+        "Ice->Psychic: 'not very effective' (Gen I x1)",
+        "Ice->Bug: 'not very effective' (Gen I x1)",
+        "Ice->Rock: 'not very effective' (Gen I x1)",
+        "Ice->Ghost: 'not very effective' (Gen I x1)",
+        "Fighting->Normal: 'normal damage' (Gen I x2)",
+        "Fighting->Fire: 'not very effective' (Gen I x1)",
+        "Fighting->Water: 'not very effective' (Gen I x1)",
+        "Fighting->Grass: 'not very effective' (Gen I x1)",
+        "Fighting->Electric: 'not very effective' (Gen I x1)",
+        "Fighting->Ice: 'not very effective' (Gen I x2)",
+        "Fighting->Ground: 'not very effective' (Gen I x1)",
+        "Fighting->Rock: 'normal damage' (Gen I x2)",
+        "Fighting->Ghost: 'not very effective' (Gen I x0)",
+        "Poison->Fire: 'not very effective' (Gen I x1)",
+        "Poison->Water: 'not very effective' (Gen I x1)",
+        "Poison->Grass: 'normal damage' (Gen I x2)",
+        "Poison->Electric: 'not very effective' (Gen I x1)",
+        "Poison->Ice: 'not very effective' (Gen I x1)",
+        "Poison->Fighting: 'not very effective' (Gen I x1)",
+        "Poison->Poison: 'normal damage' (Gen I x0.5)",
+        "Poison->Psychic: 'not very effective' (Gen I x1)",
+        "Poison->Bug: 'normal damage' (Gen I x2)",
+        "Poison->Rock: 'normal damage' (Gen I x0.5)",
+        "Ground->Fire: 'normal damage' (Gen I x2)",
+        "Ground->Grass: 'normal damage' (Gen I x0.5)",
+        "Ground->Electric: 'not very effective' (Gen I x2)",
+        "Ground->Ice: 'not very effective' (Gen I x1)",
+        "Ground->Poison: 'normal damage' (Gen I x2)",
+        "Ground->Flying: 'normal damage' (Gen I x0)",
+        "Ground->Psychic: 'not very effective' (Gen I x1)",
+        "Ground->Bug: 'normal damage' (Gen I x0.5)",
+        "Ground->Rock: 'normal damage' (Gen I x2)",
+        "Ground->Ghost: 'not very effective' (Gen I x1)",
+        "Flying->Fire: 'not very effective' (Gen I x1)",
+        "Flying->Water: 'not very effective' (Gen I x1)",
+        "Flying->Grass: 'normal damage' (Gen I x2)",
+        "Flying->Ice: 'not very effective' (Gen I x1)",
+        "Flying->Fighting: 'not very effective' (Gen I x2)",
+        "Flying->Ground: 'not very effective' (Gen I x1)",
+        "Flying->Psychic: 'not very effective' (Gen I x1)",
+        "Flying->Bug: 'not very effective' (Gen I x2)",
+        "Flying->Ghost: 'not very effective' (Gen I x1)",
+        "Psychic->Fire: 'not very effective' (Gen I x1)",
+        "Psychic->Water: 'not very effective' (Gen I x1)",
+        "Psychic->Grass: 'not very effective' (Gen I x1)",
+        "Psychic->Electric: 'not very effective' (Gen I x1)",
+        "Psychic->Ice: 'not very effective' (Gen I x1)",
+        "Psychic->Fighting: 'not very effective' (Gen I x2)",
+        "Psychic->Poison: 'not very effective' (Gen I x2)",
+        "Psychic->Ground: 'not very effective' (Gen I x1)",
+        "Psychic->Flying: 'not very effective' (Gen I x1)",
+        "Psychic->Psychic: 'no effect' (Gen I x0.5)",
+        "Psychic->Bug: 'not very effective' (Gen I x1)",
+        "Psychic->Rock: 'not very effective' (Gen I x1)",
+        "Psychic->Ghost: 'not very effective' (Gen I x1)",
+        "Bug->Fire: 'normal damage' (Gen I x0.5)",
+        "Bug->Grass: 'normal damage' (Gen I x2)",
+        "Bug->Fighting: 'normal damage' (Gen I x0.5)",
+        "Bug->Poison: 'normal damage' (Gen I x2)",
+        "Bug->Flying: 'normal damage' (Gen I x0.5)",
+        "Bug->Psychic: 'not very effective' (Gen I x2)",
+        "Bug->Ghost: 'normal damage' (Gen I x0.5)",
+        "Rock->Fire: 'normal damage' (Gen I x2)",
+        "Rock->Electric: 'not very effective' (Gen I x1)",
+        "Rock->Ice: 'not very effective' (Gen I x2)",
+        "Rock->Fighting: 'normal damage' (Gen I x0.5)",
+        "Rock->Ground: 'normal damage' (Gen I x0.5)",
+        "Rock->Flying: 'normal damage' (Gen I x2)",
+        "Rock->Psychic: 'not very effective' (Gen I x1)",
+        "Rock->Bug: 'normal damage' (Gen I x2)",
+        "Rock->Ghost: 'not very effective' (Gen I x1)",
+        "Ghost->Normal: 'normal damage' (Gen I x0)",
+        "Ghost->Fire: 'not very effective' (Gen I x1)",
+        "Ghost->Water: 'not very effective' (Gen I x1)",
+        "Ghost->Grass: 'not very effective' (Gen I x1)",
+        "Ghost->Electric: 'not very effective' (Gen I x1)",
+        "Ghost->Ice: 'not very effective' (Gen I x1)",
+        "Ghost->Fighting: 'not very effective' (Gen I x1)",
+        "Ghost->Poison: 'not very effective' (Gen I x1)",
+        "Ghost->Ground: 'not very effective' (Gen I x1)",
+        "Ghost->Flying: 'not very effective' (Gen I x1)",
+        "Ghost->Psychic: 'not very effective' (Gen I x0)",
+        "Ghost->Bug: 'not very effective' (Gen I x1)",
+        "Ghost->Rock: 'not very effective' (Gen I x1)",
+        "Ghost->Ghost: 'normal damage' (Gen I x2)"
+      ],
+      "rows": [
+        {
+          "attack": "Normal",
+          "defend": "Normal",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9828,
+          "correct": true
+        },
+        {
+          "attack": "Normal",
+          "defend": "Fire",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9135,
+          "correct": true
+        },
+        {
+          "attack": "Normal",
+          "defend": "Water",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.8924,
+          "correct": true
+        },
+        {
+          "attack": "Normal",
+          "defend": "Grass",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9051,
+          "correct": true
+        },
+        {
+          "attack": "Normal",
+          "defend": "Electric",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.8302,
+          "correct": true
+        },
+        {
+          "attack": "Normal",
+          "defend": "Ice",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.8046,
+          "correct": true
+        },
+        {
+          "attack": "Normal",
+          "defend": "Fighting",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.7249,
+          "correct": true
+        },
+        {
+          "attack": "Normal",
+          "defend": "Poison",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.738,
+          "correct": true
+        },
+        {
+          "attack": "Normal",
+          "defend": "Ground",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.7605,
+          "correct": true
+        },
+        {
+          "attack": "Normal",
+          "defend": "Flying",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9069,
+          "correct": true
+        },
+        {
+          "attack": "Normal",
+          "defend": "Psychic",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.4862,
+          "correct": false
+        },
+        {
+          "attack": "Normal",
+          "defend": "Bug",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.8991,
+          "correct": true
+        },
+        {
+          "attack": "Normal",
+          "defend": "Rock",
+          "truth": 0.5,
+          "answer": "normal damage",
+          "p": 0.8974,
+          "correct": false
+        },
+        {
+          "attack": "Normal",
+          "defend": "Ghost",
+          "truth": 0.0,
+          "answer": "normal damage",
+          "p": 0.5312,
+          "correct": false
+        },
+        {
+          "attack": "Fire",
+          "defend": "Normal",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.8565,
+          "correct": true
+        },
+        {
+          "attack": "Fire",
+          "defend": "Fire",
+          "truth": 0.5,
+          "answer": "normal damage",
+          "p": 0.8216,
+          "correct": false
+        },
+        {
+          "attack": "Fire",
+          "defend": "Water",
+          "truth": 0.5,
+          "answer": "super effective",
+          "p": 0.4069,
+          "correct": false
+        },
+        {
+          "attack": "Fire",
+          "defend": "Grass",
+          "truth": 2.0,
+          "answer": "normal damage",
+          "p": 0.4427,
+          "correct": false
+        },
+        {
+          "attack": "Fire",
+          "defend": "Electric",
+          "truth": 1.0,
+          "answer": "super effective",
+          "p": 0.4437,
+          "correct": false
+        },
+        {
+          "attack": "Fire",
+          "defend": "Ice",
+          "truth": 2.0,
+          "answer": "not very effective",
+          "p": 0.5284,
+          "correct": false
+        },
+        {
+          "attack": "Fire",
+          "defend": "Fighting",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.5615,
+          "correct": true
+        },
+        {
+          "attack": "Fire",
+          "defend": "Poison",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.4729,
+          "correct": true
+        },
+        {
+          "attack": "Fire",
+          "defend": "Ground",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.4938,
+          "correct": true
+        },
+        {
+          "attack": "Fire",
+          "defend": "Flying",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.6621,
+          "correct": true
+        },
+        {
+          "attack": "Fire",
+          "defend": "Psychic",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.6462,
+          "correct": false
+        },
+        {
+          "attack": "Fire",
+          "defend": "Bug",
+          "truth": 2.0,
+          "answer": "normal damage",
+          "p": 0.5848,
+          "correct": false
+        },
+        {
+          "attack": "Fire",
+          "defend": "Rock",
+          "truth": 0.5,
+          "answer": "normal damage",
+          "p": 0.565,
+          "correct": false
+        },
+        {
+          "attack": "Fire",
+          "defend": "Ghost",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.6708,
+          "correct": false
+        },
+        {
+          "attack": "Water",
+          "defend": "Normal",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.8753,
+          "correct": true
+        },
+        {
+          "attack": "Water",
+          "defend": "Fire",
+          "truth": 2.0,
+          "answer": "super effective",
+          "p": 0.6206,
+          "correct": true
+        },
+        {
+          "attack": "Water",
+          "defend": "Water",
+          "truth": 0.5,
+          "answer": "normal damage",
+          "p": 0.9088,
+          "correct": false
+        },
+        {
+          "attack": "Water",
+          "defend": "Grass",
+          "truth": 0.5,
+          "answer": "normal damage",
+          "p": 0.46,
+          "correct": false
+        },
+        {
+          "attack": "Water",
+          "defend": "Electric",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.4012,
+          "correct": false
+        },
+        {
+          "attack": "Water",
+          "defend": "Ice",
+          "truth": 1.0,
+          "answer": "super effective",
+          "p": 0.4467,
+          "correct": false
+        },
+        {
+          "attack": "Water",
+          "defend": "Fighting",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.505,
+          "correct": true
+        },
+        {
+          "attack": "Water",
+          "defend": "Poison",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.5897,
+          "correct": true
+        },
+        {
+          "attack": "Water",
+          "defend": "Ground",
+          "truth": 2.0,
+          "answer": "normal damage",
+          "p": 0.4607,
+          "correct": false
+        },
+        {
+          "attack": "Water",
+          "defend": "Flying",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.5939,
+          "correct": true
+        },
+        {
+          "attack": "Water",
+          "defend": "Psychic",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.6605,
+          "correct": false
+        },
+        {
+          "attack": "Water",
+          "defend": "Bug",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.5613,
+          "correct": true
+        },
+        {
+          "attack": "Water",
+          "defend": "Rock",
+          "truth": 2.0,
+          "answer": "normal damage",
+          "p": 0.492,
+          "correct": false
+        },
+        {
+          "attack": "Water",
+          "defend": "Ghost",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.6544,
+          "correct": false
+        },
+        {
+          "attack": "Grass",
+          "defend": "Normal",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.7947,
+          "correct": true
+        },
+        {
+          "attack": "Grass",
+          "defend": "Fire",
+          "truth": 0.5,
+          "answer": "super effective",
+          "p": 0.6171,
+          "correct": false
+        },
+        {
+          "attack": "Grass",
+          "defend": "Water",
+          "truth": 2.0,
+          "answer": "normal damage",
+          "p": 0.4046,
+          "correct": false
+        },
+        {
+          "attack": "Grass",
+          "defend": "Grass",
+          "truth": 0.5,
+          "answer": "normal damage",
+          "p": 0.9438,
+          "correct": false
+        },
+        {
+          "attack": "Grass",
+          "defend": "Electric",
+          "truth": 1.0,
+          "answer": "super effective",
+          "p": 0.4153,
+          "correct": false
+        },
+        {
+          "attack": "Grass",
+          "defend": "Ice",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.4006,
+          "correct": false
+        },
+        {
+          "attack": "Grass",
+          "defend": "Fighting",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.4211,
+          "correct": true
+        },
+        {
+          "attack": "Grass",
+          "defend": "Poison",
+          "truth": 0.5,
+          "answer": "normal damage",
+          "p": 0.4836,
+          "correct": false
+        },
+        {
+          "attack": "Grass",
+          "defend": "Ground",
+          "truth": 2.0,
+          "answer": "not very effective",
+          "p": 0.4486,
+          "correct": false
+        },
+        {
+          "attack": "Grass",
+          "defend": "Flying",
+          "truth": 0.5,
+          "answer": "normal damage",
+          "p": 0.5015,
+          "correct": false
+        },
+        {
+          "attack": "Grass",
+          "defend": "Psychic",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.6603,
+          "correct": false
+        },
+        {
+          "attack": "Grass",
+          "defend": "Bug",
+          "truth": 0.5,
+          "answer": "normal damage",
+          "p": 0.4149,
+          "correct": false
+        },
+        {
+          "attack": "Grass",
+          "defend": "Rock",
+          "truth": 2.0,
+          "answer": "normal damage",
+          "p": 0.5343,
+          "correct": false
+        },
+        {
+          "attack": "Grass",
+          "defend": "Ghost",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.6529,
+          "correct": false
+        },
+        {
+          "attack": "Electric",
+          "defend": "Normal",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.6842,
+          "correct": true
+        },
+        {
+          "attack": "Electric",
+          "defend": "Fire",
+          "truth": 1.0,
+          "answer": "super effective",
+          "p": 0.7236,
+          "correct": false
+        },
+        {
+          "attack": "Electric",
+          "defend": "Water",
+          "truth": 2.0,
+          "answer": "super effective",
+          "p": 0.4237,
+          "correct": true
+        },
+        {
+          "attack": "Electric",
+          "defend": "Grass",
+          "truth": 0.5,
+          "answer": "super effective",
+          "p": 0.4589,
+          "correct": false
+        },
+        {
+          "attack": "Electric",
+          "defend": "Electric",
+          "truth": 0.5,
+          "answer": "normal damage",
+          "p": 0.7734,
+          "correct": false
+        },
+        {
+          "attack": "Electric",
+          "defend": "Ice",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.4695,
+          "correct": false
+        },
+        {
+          "attack": "Electric",
+          "defend": "Fighting",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.4573,
+          "correct": true
+        },
+        {
+          "attack": "Electric",
+          "defend": "Poison",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.5426,
+          "correct": true
+        },
+        {
+          "attack": "Electric",
+          "defend": "Ground",
+          "truth": 0.0,
+          "answer": "not very effective",
+          "p": 0.4757,
+          "correct": false
+        },
+        {
+          "attack": "Electric",
+          "defend": "Flying",
+          "truth": 2.0,
+          "answer": "normal damage",
+          "p": 0.4922,
+          "correct": false
+        },
+        {
+          "attack": "Electric",
+          "defend": "Psychic",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.6068,
+          "correct": false
+        },
+        {
+          "attack": "Electric",
+          "defend": "Bug",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.442,
+          "correct": true
+        },
+        {
+          "attack": "Electric",
+          "defend": "Rock",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.5187,
+          "correct": true
+        },
+        {
+          "attack": "Electric",
+          "defend": "Ghost",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.6249,
+          "correct": false
+        },
+        {
+          "attack": "Ice",
+          "defend": "Normal",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.6527,
+          "correct": true
+        },
+        {
+          "attack": "Ice",
+          "defend": "Fire",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.701,
+          "correct": false
+        },
+        {
+          "attack": "Ice",
+          "defend": "Water",
+          "truth": 0.5,
+          "answer": "not very effective",
+          "p": 0.6731,
+          "correct": true
+        },
+        {
+          "attack": "Ice",
+          "defend": "Grass",
+          "truth": 2.0,
+          "answer": "not very effective",
+          "p": 0.5927,
+          "correct": false
+        },
+        {
+          "attack": "Ice",
+          "defend": "Electric",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.7269,
+          "correct": false
+        },
+        {
+          "attack": "Ice",
+          "defend": "Ice",
+          "truth": 0.5,
+          "answer": "normal damage",
+          "p": 0.7934,
+          "correct": false
+        },
+        {
+          "attack": "Ice",
+          "defend": "Fighting",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.6694,
+          "correct": false
+        },
+        {
+          "attack": "Ice",
+          "defend": "Poison",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.5569,
+          "correct": false
+        },
+        {
+          "attack": "Ice",
+          "defend": "Ground",
+          "truth": 2.0,
+          "answer": "not very effective",
+          "p": 0.7271,
+          "correct": false
+        },
+        {
+          "attack": "Ice",
+          "defend": "Flying",
+          "truth": 2.0,
+          "answer": "not very effective",
+          "p": 0.5803,
+          "correct": false
+        },
+        {
+          "attack": "Ice",
+          "defend": "Psychic",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.7429,
+          "correct": false
+        },
+        {
+          "attack": "Ice",
+          "defend": "Bug",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.604,
+          "correct": false
+        },
+        {
+          "attack": "Ice",
+          "defend": "Rock",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.7364,
+          "correct": false
+        },
+        {
+          "attack": "Ice",
+          "defend": "Ghost",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.7503,
+          "correct": false
+        },
+        {
+          "attack": "Fighting",
+          "defend": "Normal",
+          "truth": 2.0,
+          "answer": "normal damage",
+          "p": 0.6897,
+          "correct": false
+        },
+        {
+          "attack": "Fighting",
+          "defend": "Fire",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.5222,
+          "correct": false
+        },
+        {
+          "attack": "Fighting",
+          "defend": "Water",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.5684,
+          "correct": false
+        },
+        {
+          "attack": "Fighting",
+          "defend": "Grass",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.4746,
+          "correct": false
+        },
+        {
+          "attack": "Fighting",
+          "defend": "Electric",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.5995,
+          "correct": false
+        },
+        {
+          "attack": "Fighting",
+          "defend": "Ice",
+          "truth": 2.0,
+          "answer": "not very effective",
+          "p": 0.6739,
+          "correct": false
+        },
+        {
+          "attack": "Fighting",
+          "defend": "Fighting",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.8445,
+          "correct": true
+        },
+        {
+          "attack": "Fighting",
+          "defend": "Poison",
+          "truth": 0.5,
+          "answer": "not very effective",
+          "p": 0.5896,
+          "correct": true
+        },
+        {
+          "attack": "Fighting",
+          "defend": "Ground",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.6019,
+          "correct": false
+        },
+        {
+          "attack": "Fighting",
+          "defend": "Flying",
+          "truth": 0.5,
+          "answer": "not very effective",
+          "p": 0.5352,
+          "correct": true
+        },
+        {
+          "attack": "Fighting",
+          "defend": "Psychic",
+          "truth": 0.5,
+          "answer": "not very effective",
+          "p": 0.7416,
+          "correct": true
+        },
+        {
+          "attack": "Fighting",
+          "defend": "Bug",
+          "truth": 0.5,
+          "answer": "not very effective",
+          "p": 0.5196,
+          "correct": true
+        },
+        {
+          "attack": "Fighting",
+          "defend": "Rock",
+          "truth": 2.0,
+          "answer": "normal damage",
+          "p": 0.5027,
+          "correct": false
+        },
+        {
+          "attack": "Fighting",
+          "defend": "Ghost",
+          "truth": 0.0,
+          "answer": "not very effective",
+          "p": 0.7365,
+          "correct": false
+        },
+        {
+          "attack": "Poison",
+          "defend": "Normal",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.7838,
+          "correct": true
+        },
+        {
+          "attack": "Poison",
+          "defend": "Fire",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.5475,
+          "correct": false
+        },
+        {
+          "attack": "Poison",
+          "defend": "Water",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.5176,
+          "correct": false
+        },
+        {
+          "attack": "Poison",
+          "defend": "Grass",
+          "truth": 2.0,
+          "answer": "normal damage",
+          "p": 0.4831,
+          "correct": false
+        },
+        {
+          "attack": "Poison",
+          "defend": "Electric",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.5101,
+          "correct": false
+        },
+        {
+          "attack": "Poison",
+          "defend": "Ice",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.5976,
+          "correct": false
+        },
+        {
+          "attack": "Poison",
+          "defend": "Fighting",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.5108,
+          "correct": false
+        },
+        {
+          "attack": "Poison",
+          "defend": "Poison",
+          "truth": 0.5,
+          "answer": "normal damage",
+          "p": 0.7525,
+          "correct": false
+        },
+        {
+          "attack": "Poison",
+          "defend": "Ground",
+          "truth": 0.5,
+          "answer": "not very effective",
+          "p": 0.5137,
+          "correct": true
+        },
+        {
+          "attack": "Poison",
+          "defend": "Flying",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.5162,
+          "correct": true
+        },
+        {
+          "attack": "Poison",
+          "defend": "Psychic",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.6736,
+          "correct": false
+        },
+        {
+          "attack": "Poison",
+          "defend": "Bug",
+          "truth": 2.0,
+          "answer": "normal damage",
+          "p": 0.4838,
+          "correct": false
+        },
+        {
+          "attack": "Poison",
+          "defend": "Rock",
+          "truth": 0.5,
+          "answer": "normal damage",
+          "p": 0.5499,
+          "correct": false
+        },
+        {
+          "attack": "Poison",
+          "defend": "Ghost",
+          "truth": 0.5,
+          "answer": "not very effective",
+          "p": 0.5999,
+          "correct": true
+        },
+        {
+          "attack": "Ground",
+          "defend": "Normal",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.8033,
+          "correct": true
+        },
+        {
+          "attack": "Ground",
+          "defend": "Fire",
+          "truth": 2.0,
+          "answer": "normal damage",
+          "p": 0.4868,
+          "correct": false
+        },
+        {
+          "attack": "Ground",
+          "defend": "Water",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.5216,
+          "correct": true
+        },
+        {
+          "attack": "Ground",
+          "defend": "Grass",
+          "truth": 0.5,
+          "answer": "normal damage",
+          "p": 0.6593,
+          "correct": false
+        },
+        {
+          "attack": "Ground",
+          "defend": "Electric",
+          "truth": 2.0,
+          "answer": "not very effective",
+          "p": 0.5292,
+          "correct": false
+        },
+        {
+          "attack": "Ground",
+          "defend": "Ice",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.6021,
+          "correct": false
+        },
+        {
+          "attack": "Ground",
+          "defend": "Fighting",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.5264,
+          "correct": true
+        },
+        {
+          "attack": "Ground",
+          "defend": "Poison",
+          "truth": 2.0,
+          "answer": "normal damage",
+          "p": 0.5488,
+          "correct": false
+        },
+        {
+          "attack": "Ground",
+          "defend": "Ground",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9443,
+          "correct": true
+        },
+        {
+          "attack": "Ground",
+          "defend": "Flying",
+          "truth": 0.0,
+          "answer": "normal damage",
+          "p": 0.5719,
+          "correct": false
+        },
+        {
+          "attack": "Ground",
+          "defend": "Psychic",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.7358,
+          "correct": false
+        },
+        {
+          "attack": "Ground",
+          "defend": "Bug",
+          "truth": 0.5,
+          "answer": "normal damage",
+          "p": 0.5991,
+          "correct": false
+        },
+        {
+          "attack": "Ground",
+          "defend": "Rock",
+          "truth": 2.0,
+          "answer": "normal damage",
+          "p": 0.6079,
+          "correct": false
+        },
+        {
+          "attack": "Ground",
+          "defend": "Ghost",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.6661,
+          "correct": false
+        },
+        {
+          "attack": "Flying",
+          "defend": "Normal",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.8212,
+          "correct": true
+        },
+        {
+          "attack": "Flying",
+          "defend": "Fire",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.5692,
+          "correct": false
+        },
+        {
+          "attack": "Flying",
+          "defend": "Water",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.5395,
+          "correct": false
+        },
+        {
+          "attack": "Flying",
+          "defend": "Grass",
+          "truth": 2.0,
+          "answer": "normal damage",
+          "p": 0.5122,
+          "correct": false
+        },
+        {
+          "attack": "Flying",
+          "defend": "Electric",
+          "truth": 0.5,
+          "answer": "not very effective",
+          "p": 0.5333,
+          "correct": true
+        },
+        {
+          "attack": "Flying",
+          "defend": "Ice",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.6487,
+          "correct": false
+        },
+        {
+          "attack": "Flying",
+          "defend": "Fighting",
+          "truth": 2.0,
+          "answer": "not very effective",
+          "p": 0.5934,
+          "correct": false
+        },
+        {
+          "attack": "Flying",
+          "defend": "Poison",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.4997,
+          "correct": true
+        },
+        {
+          "attack": "Flying",
+          "defend": "Ground",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.6651,
+          "correct": false
+        },
+        {
+          "attack": "Flying",
+          "defend": "Flying",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9577,
+          "correct": true
+        },
+        {
+          "attack": "Flying",
+          "defend": "Psychic",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.686,
+          "correct": false
+        },
+        {
+          "attack": "Flying",
+          "defend": "Bug",
+          "truth": 2.0,
+          "answer": "not very effective",
+          "p": 0.4531,
+          "correct": false
+        },
+        {
+          "attack": "Flying",
+          "defend": "Rock",
+          "truth": 0.5,
+          "answer": "not very effective",
+          "p": 0.5437,
+          "correct": true
+        },
+        {
+          "attack": "Flying",
+          "defend": "Ghost",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.666,
+          "correct": false
+        },
+        {
+          "attack": "Psychic",
+          "defend": "Normal",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.5752,
+          "correct": true
+        },
+        {
+          "attack": "Psychic",
+          "defend": "Fire",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.5443,
+          "correct": false
+        },
+        {
+          "attack": "Psychic",
+          "defend": "Water",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.5746,
+          "correct": false
+        },
+        {
+          "attack": "Psychic",
+          "defend": "Grass",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.4755,
+          "correct": false
+        },
+        {
+          "attack": "Psychic",
+          "defend": "Electric",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.4843,
+          "correct": false
+        },
+        {
+          "attack": "Psychic",
+          "defend": "Ice",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.6215,
+          "correct": false
+        },
+        {
+          "attack": "Psychic",
+          "defend": "Fighting",
+          "truth": 2.0,
+          "answer": "not very effective",
+          "p": 0.5746,
+          "correct": false
+        },
+        {
+          "attack": "Psychic",
+          "defend": "Poison",
+          "truth": 2.0,
+          "answer": "not very effective",
+          "p": 0.5166,
+          "correct": false
+        },
+        {
+          "attack": "Psychic",
+          "defend": "Ground",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.6213,
+          "correct": false
+        },
+        {
+          "attack": "Psychic",
+          "defend": "Flying",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.4353,
+          "correct": false
+        },
+        {
+          "attack": "Psychic",
+          "defend": "Psychic",
+          "truth": 0.5,
+          "answer": "no effect",
+          "p": 0.3792,
+          "correct": false
+        },
+        {
+          "attack": "Psychic",
+          "defend": "Bug",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.5194,
+          "correct": false
+        },
+        {
+          "attack": "Psychic",
+          "defend": "Rock",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.5894,
+          "correct": false
+        },
+        {
+          "attack": "Psychic",
+          "defend": "Ghost",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.5859,
+          "correct": false
+        },
+        {
+          "attack": "Bug",
+          "defend": "Normal",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9185,
+          "correct": true
+        },
+        {
+          "attack": "Bug",
+          "defend": "Fire",
+          "truth": 0.5,
+          "answer": "normal damage",
+          "p": 0.7076,
+          "correct": false
+        },
+        {
+          "attack": "Bug",
+          "defend": "Water",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.7506,
+          "correct": true
+        },
+        {
+          "attack": "Bug",
+          "defend": "Grass",
+          "truth": 2.0,
+          "answer": "normal damage",
+          "p": 0.7757,
+          "correct": false
+        },
+        {
+          "attack": "Bug",
+          "defend": "Electric",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.7022,
+          "correct": true
+        },
+        {
+          "attack": "Bug",
+          "defend": "Ice",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.5914,
+          "correct": true
+        },
+        {
+          "attack": "Bug",
+          "defend": "Fighting",
+          "truth": 0.5,
+          "answer": "normal damage",
+          "p": 0.6488,
+          "correct": false
+        },
+        {
+          "attack": "Bug",
+          "defend": "Poison",
+          "truth": 2.0,
+          "answer": "normal damage",
+          "p": 0.7112,
+          "correct": false
+        },
+        {
+          "attack": "Bug",
+          "defend": "Ground",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.6969,
+          "correct": true
+        },
+        {
+          "attack": "Bug",
+          "defend": "Flying",
+          "truth": 0.5,
+          "answer": "normal damage",
+          "p": 0.7756,
+          "correct": false
+        },
+        {
+          "attack": "Bug",
+          "defend": "Psychic",
+          "truth": 2.0,
+          "answer": "not very effective",
+          "p": 0.556,
+          "correct": false
+        },
+        {
+          "attack": "Bug",
+          "defend": "Bug",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9802,
+          "correct": true
+        },
+        {
+          "attack": "Bug",
+          "defend": "Rock",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.7825,
+          "correct": true
+        },
+        {
+          "attack": "Bug",
+          "defend": "Ghost",
+          "truth": 0.5,
+          "answer": "normal damage",
+          "p": 0.5145,
+          "correct": false
+        },
+        {
+          "attack": "Rock",
+          "defend": "Normal",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.8763,
+          "correct": true
+        },
+        {
+          "attack": "Rock",
+          "defend": "Fire",
+          "truth": 2.0,
+          "answer": "normal damage",
+          "p": 0.4954,
+          "correct": false
+        },
+        {
+          "attack": "Rock",
+          "defend": "Water",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.5171,
+          "correct": true
+        },
+        {
+          "attack": "Rock",
+          "defend": "Grass",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.6297,
+          "correct": true
+        },
+        {
+          "attack": "Rock",
+          "defend": "Electric",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.5034,
+          "correct": false
+        },
+        {
+          "attack": "Rock",
+          "defend": "Ice",
+          "truth": 2.0,
+          "answer": "not very effective",
+          "p": 0.6727,
+          "correct": false
+        },
+        {
+          "attack": "Rock",
+          "defend": "Fighting",
+          "truth": 0.5,
+          "answer": "normal damage",
+          "p": 0.5822,
+          "correct": false
+        },
+        {
+          "attack": "Rock",
+          "defend": "Poison",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.6266,
+          "correct": true
+        },
+        {
+          "attack": "Rock",
+          "defend": "Ground",
+          "truth": 0.5,
+          "answer": "normal damage",
+          "p": 0.5079,
+          "correct": false
+        },
+        {
+          "attack": "Rock",
+          "defend": "Flying",
+          "truth": 2.0,
+          "answer": "normal damage",
+          "p": 0.5948,
+          "correct": false
+        },
+        {
+          "attack": "Rock",
+          "defend": "Psychic",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.722,
+          "correct": false
+        },
+        {
+          "attack": "Rock",
+          "defend": "Bug",
+          "truth": 2.0,
+          "answer": "normal damage",
+          "p": 0.628,
+          "correct": false
+        },
+        {
+          "attack": "Rock",
+          "defend": "Rock",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.8681,
+          "correct": true
+        },
+        {
+          "attack": "Rock",
+          "defend": "Ghost",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.65,
+          "correct": false
+        },
+        {
+          "attack": "Ghost",
+          "defend": "Normal",
+          "truth": 0.0,
+          "answer": "normal damage",
+          "p": 0.6772,
+          "correct": false
+        },
+        {
+          "attack": "Ghost",
+          "defend": "Fire",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.6979,
+          "correct": false
+        },
+        {
+          "attack": "Ghost",
+          "defend": "Water",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.6317,
+          "correct": false
+        },
+        {
+          "attack": "Ghost",
+          "defend": "Grass",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.5094,
+          "correct": false
+        },
+        {
+          "attack": "Ghost",
+          "defend": "Electric",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.6459,
+          "correct": false
+        },
+        {
+          "attack": "Ghost",
+          "defend": "Ice",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.6889,
+          "correct": false
+        },
+        {
+          "attack": "Ghost",
+          "defend": "Fighting",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.6566,
+          "correct": false
+        },
+        {
+          "attack": "Ghost",
+          "defend": "Poison",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.55,
+          "correct": false
+        },
+        {
+          "attack": "Ghost",
+          "defend": "Ground",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.6455,
+          "correct": false
+        },
+        {
+          "attack": "Ghost",
+          "defend": "Flying",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.5535,
+          "correct": false
+        },
+        {
+          "attack": "Ghost",
+          "defend": "Psychic",
+          "truth": 0.0,
+          "answer": "not very effective",
+          "p": 0.6987,
+          "correct": false
+        },
+        {
+          "attack": "Ghost",
+          "defend": "Bug",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.5706,
+          "correct": false
+        },
+        {
+          "attack": "Ghost",
+          "defend": "Rock",
+          "truth": 1.0,
+          "answer": "not very effective",
+          "p": 0.5597,
+          "correct": false
+        },
+        {
+          "attack": "Ghost",
+          "defend": "Ghost",
+          "truth": 2.0,
+          "answer": "normal damage",
+          "p": 0.6927,
+          "correct": false
+        }
+      ]
+    },
+    "finetuned": {
+      "correct": 190,
+      "accuracy_pct": 96.9,
+      "by_true_multiplier": {
+        "x0": "6/6",
+        "x0.5": "33/34",
+        "x1": "120/120",
+        "x2": "31/36"
+      },
+      "answers": {
+        "normal damage": 120,
+        "not very effective": 38,
+        "super effective": 32,
+        "no effect": 6
+      },
+      "wrong": [
+        "Grass->Rock: 'not very effective' (Gen I x2)",
+        "Electric->Water: 'not very effective' (Gen I x2)",
+        "Fighting->Rock: 'not very effective' (Gen I x2)",
+        "Ground->Rock: 'not very effective' (Gen I x2)",
+        "Flying->Electric: 'super effective' (Gen I x0.5)",
+        "Bug->Psychic: 'not very effective' (Gen I x2)"
+      ],
+      "rows": [
+        {
+          "attack": "Normal",
+          "defend": "Normal",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9996,
+          "correct": true
+        },
+        {
+          "attack": "Normal",
+          "defend": "Fire",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9998,
+          "correct": true
+        },
+        {
+          "attack": "Normal",
+          "defend": "Water",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 1.0,
+          "correct": true
+        },
+        {
+          "attack": "Normal",
+          "defend": "Grass",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9967,
+          "correct": true
+        },
+        {
+          "attack": "Normal",
+          "defend": "Electric",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9999,
+          "correct": true
+        },
+        {
+          "attack": "Normal",
+          "defend": "Ice",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9975,
+          "correct": true
+        },
+        {
+          "attack": "Normal",
+          "defend": "Fighting",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.8967,
+          "correct": true
+        },
+        {
+          "attack": "Normal",
+          "defend": "Poison",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9984,
+          "correct": true
+        },
+        {
+          "attack": "Normal",
+          "defend": "Ground",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9994,
+          "correct": true
+        },
+        {
+          "attack": "Normal",
+          "defend": "Flying",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9972,
+          "correct": true
+        },
+        {
+          "attack": "Normal",
+          "defend": "Psychic",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9989,
+          "correct": true
+        },
+        {
+          "attack": "Normal",
+          "defend": "Bug",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9855,
+          "correct": true
+        },
+        {
+          "attack": "Normal",
+          "defend": "Rock",
+          "truth": 0.5,
+          "answer": "not very effective",
+          "p": 0.9135,
+          "correct": true
+        },
+        {
+          "attack": "Normal",
+          "defend": "Ghost",
+          "truth": 0.0,
+          "answer": "no effect",
+          "p": 0.9881,
+          "correct": true
+        },
+        {
+          "attack": "Fire",
+          "defend": "Normal",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9998,
+          "correct": true
+        },
+        {
+          "attack": "Fire",
+          "defend": "Fire",
+          "truth": 0.5,
+          "answer": "not very effective",
+          "p": 0.9981,
+          "correct": true
+        },
+        {
+          "attack": "Fire",
+          "defend": "Water",
+          "truth": 0.5,
+          "answer": "not very effective",
+          "p": 0.9951,
+          "correct": true
+        },
+        {
+          "attack": "Fire",
+          "defend": "Grass",
+          "truth": 2.0,
+          "answer": "super effective",
+          "p": 0.9864,
+          "correct": true
+        },
+        {
+          "attack": "Fire",
+          "defend": "Electric",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9999,
+          "correct": true
+        },
+        {
+          "attack": "Fire",
+          "defend": "Ice",
+          "truth": 2.0,
+          "answer": "super effective",
+          "p": 0.9865,
+          "correct": true
+        },
+        {
+          "attack": "Fire",
+          "defend": "Fighting",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9952,
+          "correct": true
+        },
+        {
+          "attack": "Fire",
+          "defend": "Poison",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9937,
+          "correct": true
+        },
+        {
+          "attack": "Fire",
+          "defend": "Ground",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.8868,
+          "correct": true
+        },
+        {
+          "attack": "Fire",
+          "defend": "Flying",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9993,
+          "correct": true
+        },
+        {
+          "attack": "Fire",
+          "defend": "Psychic",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9997,
+          "correct": true
+        },
+        {
+          "attack": "Fire",
+          "defend": "Bug",
+          "truth": 2.0,
+          "answer": "super effective",
+          "p": 0.958,
+          "correct": true
+        },
+        {
+          "attack": "Fire",
+          "defend": "Rock",
+          "truth": 0.5,
+          "answer": "not very effective",
+          "p": 0.5748,
+          "correct": true
+        },
+        {
+          "attack": "Fire",
+          "defend": "Ghost",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9976,
+          "correct": true
+        },
+        {
+          "attack": "Water",
+          "defend": "Normal",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 1.0,
+          "correct": true
+        },
+        {
+          "attack": "Water",
+          "defend": "Fire",
+          "truth": 2.0,
+          "answer": "super effective",
+          "p": 0.9997,
+          "correct": true
+        },
+        {
+          "attack": "Water",
+          "defend": "Water",
+          "truth": 0.5,
+          "answer": "not very effective",
+          "p": 0.9977,
+          "correct": true
+        },
+        {
+          "attack": "Water",
+          "defend": "Grass",
+          "truth": 0.5,
+          "answer": "not very effective",
+          "p": 0.9951,
+          "correct": true
+        },
+        {
+          "attack": "Water",
+          "defend": "Electric",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9999,
+          "correct": true
+        },
+        {
+          "attack": "Water",
+          "defend": "Ice",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.8368,
+          "correct": true
+        },
+        {
+          "attack": "Water",
+          "defend": "Fighting",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9994,
+          "correct": true
+        },
+        {
+          "attack": "Water",
+          "defend": "Poison",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9996,
+          "correct": true
+        },
+        {
+          "attack": "Water",
+          "defend": "Ground",
+          "truth": 2.0,
+          "answer": "super effective",
+          "p": 0.9937,
+          "correct": true
+        },
+        {
+          "attack": "Water",
+          "defend": "Flying",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9999,
+          "correct": true
+        },
+        {
+          "attack": "Water",
+          "defend": "Psychic",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9999,
+          "correct": true
+        },
+        {
+          "attack": "Water",
+          "defend": "Bug",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9982,
+          "correct": true
+        },
+        {
+          "attack": "Water",
+          "defend": "Rock",
+          "truth": 2.0,
+          "answer": "super effective",
+          "p": 0.8822,
+          "correct": true
+        },
+        {
+          "attack": "Water",
+          "defend": "Ghost",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9998,
+          "correct": true
+        },
+        {
+          "attack": "Grass",
+          "defend": "Normal",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.999,
+          "correct": true
+        },
+        {
+          "attack": "Grass",
+          "defend": "Fire",
+          "truth": 0.5,
+          "answer": "not very effective",
+          "p": 0.8477,
+          "correct": true
+        },
+        {
+          "attack": "Grass",
+          "defend": "Water",
+          "truth": 2.0,
+          "answer": "super effective",
+          "p": 0.5152,
+          "correct": true
+        },
+        {
+          "attack": "Grass",
+          "defend": "Grass",
+          "truth": 0.5,
+          "answer": "not very effective",
+          "p": 0.9971,
+          "correct": true
+        },
+        {
+          "attack": "Grass",
+          "defend": "Electric",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9991,
+          "correct": true
+        },
+        {
+          "attack": "Grass",
+          "defend": "Ice",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9635,
+          "correct": true
+        },
+        {
+          "attack": "Grass",
+          "defend": "Fighting",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9886,
+          "correct": true
+        },
+        {
+          "attack": "Grass",
+          "defend": "Poison",
+          "truth": 0.5,
+          "answer": "not very effective",
+          "p": 0.8195,
+          "correct": true
+        },
+        {
+          "attack": "Grass",
+          "defend": "Ground",
+          "truth": 2.0,
+          "answer": "super effective",
+          "p": 0.7676,
+          "correct": true
+        },
+        {
+          "attack": "Grass",
+          "defend": "Flying",
+          "truth": 0.5,
+          "answer": "not very effective",
+          "p": 0.9189,
+          "correct": true
+        },
+        {
+          "attack": "Grass",
+          "defend": "Psychic",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9979,
+          "correct": true
+        },
+        {
+          "attack": "Grass",
+          "defend": "Bug",
+          "truth": 0.5,
+          "answer": "not very effective",
+          "p": 0.9829,
+          "correct": true
+        },
+        {
+          "attack": "Grass",
+          "defend": "Rock",
+          "truth": 2.0,
+          "answer": "not very effective",
+          "p": 0.5937,
+          "correct": false
+        },
+        {
+          "attack": "Grass",
+          "defend": "Ghost",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9968,
+          "correct": true
+        },
+        {
+          "attack": "Electric",
+          "defend": "Normal",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9999,
+          "correct": true
+        },
+        {
+          "attack": "Electric",
+          "defend": "Fire",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9998,
+          "correct": true
+        },
+        {
+          "attack": "Electric",
+          "defend": "Water",
+          "truth": 2.0,
+          "answer": "not very effective",
+          "p": 0.4305,
+          "correct": false
+        },
+        {
+          "attack": "Electric",
+          "defend": "Grass",
+          "truth": 0.5,
+          "answer": "not very effective",
+          "p": 0.7616,
+          "correct": true
+        },
+        {
+          "attack": "Electric",
+          "defend": "Electric",
+          "truth": 0.5,
+          "answer": "not very effective",
+          "p": 0.9711,
+          "correct": true
+        },
+        {
+          "attack": "Electric",
+          "defend": "Ice",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9986,
+          "correct": true
+        },
+        {
+          "attack": "Electric",
+          "defend": "Fighting",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9991,
+          "correct": true
+        },
+        {
+          "attack": "Electric",
+          "defend": "Poison",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9996,
+          "correct": true
+        },
+        {
+          "attack": "Electric",
+          "defend": "Ground",
+          "truth": 0.0,
+          "answer": "no effect",
+          "p": 0.7657,
+          "correct": true
+        },
+        {
+          "attack": "Electric",
+          "defend": "Flying",
+          "truth": 2.0,
+          "answer": "super effective",
+          "p": 0.9774,
+          "correct": true
+        },
+        {
+          "attack": "Electric",
+          "defend": "Psychic",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9999,
+          "correct": true
+        },
+        {
+          "attack": "Electric",
+          "defend": "Bug",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9986,
+          "correct": true
+        },
+        {
+          "attack": "Electric",
+          "defend": "Rock",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9859,
+          "correct": true
+        },
+        {
+          "attack": "Electric",
+          "defend": "Ghost",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9996,
+          "correct": true
+        },
+        {
+          "attack": "Ice",
+          "defend": "Normal",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9998,
+          "correct": true
+        },
+        {
+          "attack": "Ice",
+          "defend": "Fire",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9828,
+          "correct": true
+        },
+        {
+          "attack": "Ice",
+          "defend": "Water",
+          "truth": 0.5,
+          "answer": "not very effective",
+          "p": 0.999,
+          "correct": true
+        },
+        {
+          "attack": "Ice",
+          "defend": "Grass",
+          "truth": 2.0,
+          "answer": "super effective",
+          "p": 0.9108,
+          "correct": true
+        },
+        {
+          "attack": "Ice",
+          "defend": "Electric",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9998,
+          "correct": true
+        },
+        {
+          "attack": "Ice",
+          "defend": "Ice",
+          "truth": 0.5,
+          "answer": "not very effective",
+          "p": 0.9972,
+          "correct": true
+        },
+        {
+          "attack": "Ice",
+          "defend": "Fighting",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9961,
+          "correct": true
+        },
+        {
+          "attack": "Ice",
+          "defend": "Poison",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9993,
+          "correct": true
+        },
+        {
+          "attack": "Ice",
+          "defend": "Ground",
+          "truth": 2.0,
+          "answer": "super effective",
+          "p": 0.9983,
+          "correct": true
+        },
+        {
+          "attack": "Ice",
+          "defend": "Flying",
+          "truth": 2.0,
+          "answer": "super effective",
+          "p": 0.9975,
+          "correct": true
+        },
+        {
+          "attack": "Ice",
+          "defend": "Psychic",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9998,
+          "correct": true
+        },
+        {
+          "attack": "Ice",
+          "defend": "Bug",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9963,
+          "correct": true
+        },
+        {
+          "attack": "Ice",
+          "defend": "Rock",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.5353,
+          "correct": true
+        },
+        {
+          "attack": "Ice",
+          "defend": "Ghost",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9998,
+          "correct": true
+        },
+        {
+          "attack": "Fighting",
+          "defend": "Normal",
+          "truth": 2.0,
+          "answer": "super effective",
+          "p": 0.868,
+          "correct": true
+        },
+        {
+          "attack": "Fighting",
+          "defend": "Fire",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9837,
+          "correct": true
+        },
+        {
+          "attack": "Fighting",
+          "defend": "Water",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9993,
+          "correct": true
+        },
+        {
+          "attack": "Fighting",
+          "defend": "Grass",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9885,
+          "correct": true
+        },
+        {
+          "attack": "Fighting",
+          "defend": "Electric",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9962,
+          "correct": true
+        },
+        {
+          "attack": "Fighting",
+          "defend": "Ice",
+          "truth": 2.0,
+          "answer": "super effective",
+          "p": 0.5856,
+          "correct": true
+        },
+        {
+          "attack": "Fighting",
+          "defend": "Fighting",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9977,
+          "correct": true
+        },
+        {
+          "attack": "Fighting",
+          "defend": "Poison",
+          "truth": 0.5,
+          "answer": "not very effective",
+          "p": 0.9369,
+          "correct": true
+        },
+        {
+          "attack": "Fighting",
+          "defend": "Ground",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9952,
+          "correct": true
+        },
+        {
+          "attack": "Fighting",
+          "defend": "Flying",
+          "truth": 0.5,
+          "answer": "not very effective",
+          "p": 0.9175,
+          "correct": true
+        },
+        {
+          "attack": "Fighting",
+          "defend": "Psychic",
+          "truth": 0.5,
+          "answer": "not very effective",
+          "p": 0.8418,
+          "correct": true
+        },
+        {
+          "attack": "Fighting",
+          "defend": "Bug",
+          "truth": 0.5,
+          "answer": "not very effective",
+          "p": 0.9883,
+          "correct": true
+        },
+        {
+          "attack": "Fighting",
+          "defend": "Rock",
+          "truth": 2.0,
+          "answer": "not very effective",
+          "p": 0.5585,
+          "correct": false
+        },
+        {
+          "attack": "Fighting",
+          "defend": "Ghost",
+          "truth": 0.0,
+          "answer": "no effect",
+          "p": 0.6867,
+          "correct": true
+        },
+        {
+          "attack": "Poison",
+          "defend": "Normal",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9942,
+          "correct": true
+        },
+        {
+          "attack": "Poison",
+          "defend": "Fire",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9878,
+          "correct": true
+        },
+        {
+          "attack": "Poison",
+          "defend": "Water",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.999,
+          "correct": true
+        },
+        {
+          "attack": "Poison",
+          "defend": "Grass",
+          "truth": 2.0,
+          "answer": "super effective",
+          "p": 0.9964,
+          "correct": true
+        },
+        {
+          "attack": "Poison",
+          "defend": "Electric",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9982,
+          "correct": true
+        },
+        {
+          "attack": "Poison",
+          "defend": "Ice",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9975,
+          "correct": true
+        },
+        {
+          "attack": "Poison",
+          "defend": "Fighting",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.8709,
+          "correct": true
+        },
+        {
+          "attack": "Poison",
+          "defend": "Poison",
+          "truth": 0.5,
+          "answer": "not very effective",
+          "p": 0.9951,
+          "correct": true
+        },
+        {
+          "attack": "Poison",
+          "defend": "Ground",
+          "truth": 0.5,
+          "answer": "not very effective",
+          "p": 0.9338,
+          "correct": true
+        },
+        {
+          "attack": "Poison",
+          "defend": "Flying",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9868,
+          "correct": true
+        },
+        {
+          "attack": "Poison",
+          "defend": "Psychic",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.7994,
+          "correct": true
+        },
+        {
+          "attack": "Poison",
+          "defend": "Bug",
+          "truth": 2.0,
+          "answer": "super effective",
+          "p": 1.0,
+          "correct": true
+        },
+        {
+          "attack": "Poison",
+          "defend": "Rock",
+          "truth": 0.5,
+          "answer": "not very effective",
+          "p": 0.564,
+          "correct": true
+        },
+        {
+          "attack": "Poison",
+          "defend": "Ghost",
+          "truth": 0.5,
+          "answer": "not very effective",
+          "p": 0.6155,
+          "correct": true
+        },
+        {
+          "attack": "Ground",
+          "defend": "Normal",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9997,
+          "correct": true
+        },
+        {
+          "attack": "Ground",
+          "defend": "Fire",
+          "truth": 2.0,
+          "answer": "super effective",
+          "p": 0.861,
+          "correct": true
+        },
+        {
+          "attack": "Ground",
+          "defend": "Water",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.4743,
+          "correct": true
+        },
+        {
+          "attack": "Ground",
+          "defend": "Grass",
+          "truth": 0.5,
+          "answer": "not very effective",
+          "p": 0.9984,
+          "correct": true
+        },
+        {
+          "attack": "Ground",
+          "defend": "Electric",
+          "truth": 2.0,
+          "answer": "super effective",
+          "p": 0.9748,
+          "correct": true
+        },
+        {
+          "attack": "Ground",
+          "defend": "Ice",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.5949,
+          "correct": true
+        },
+        {
+          "attack": "Ground",
+          "defend": "Fighting",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9934,
+          "correct": true
+        },
+        {
+          "attack": "Ground",
+          "defend": "Poison",
+          "truth": 2.0,
+          "answer": "super effective",
+          "p": 0.9855,
+          "correct": true
+        },
+        {
+          "attack": "Ground",
+          "defend": "Ground",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9909,
+          "correct": true
+        },
+        {
+          "attack": "Ground",
+          "defend": "Flying",
+          "truth": 0.0,
+          "answer": "no effect",
+          "p": 0.9942,
+          "correct": true
+        },
+        {
+          "attack": "Ground",
+          "defend": "Psychic",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9934,
+          "correct": true
+        },
+        {
+          "attack": "Ground",
+          "defend": "Bug",
+          "truth": 0.5,
+          "answer": "not very effective",
+          "p": 0.8949,
+          "correct": true
+        },
+        {
+          "attack": "Ground",
+          "defend": "Rock",
+          "truth": 2.0,
+          "answer": "not very effective",
+          "p": 0.5538,
+          "correct": false
+        },
+        {
+          "attack": "Ground",
+          "defend": "Ghost",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9961,
+          "correct": true
+        },
+        {
+          "attack": "Flying",
+          "defend": "Normal",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9987,
+          "correct": true
+        },
+        {
+          "attack": "Flying",
+          "defend": "Fire",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9989,
+          "correct": true
+        },
+        {
+          "attack": "Flying",
+          "defend": "Water",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9998,
+          "correct": true
+        },
+        {
+          "attack": "Flying",
+          "defend": "Grass",
+          "truth": 2.0,
+          "answer": "super effective",
+          "p": 0.6485,
+          "correct": true
+        },
+        {
+          "attack": "Flying",
+          "defend": "Electric",
+          "truth": 0.5,
+          "answer": "super effective",
+          "p": 0.5087,
+          "correct": false
+        },
+        {
+          "attack": "Flying",
+          "defend": "Ice",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9683,
+          "correct": true
+        },
+        {
+          "attack": "Flying",
+          "defend": "Fighting",
+          "truth": 2.0,
+          "answer": "super effective",
+          "p": 0.9136,
+          "correct": true
+        },
+        {
+          "attack": "Flying",
+          "defend": "Poison",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9922,
+          "correct": true
+        },
+        {
+          "attack": "Flying",
+          "defend": "Ground",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9981,
+          "correct": true
+        },
+        {
+          "attack": "Flying",
+          "defend": "Flying",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9947,
+          "correct": true
+        },
+        {
+          "attack": "Flying",
+          "defend": "Psychic",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9919,
+          "correct": true
+        },
+        {
+          "attack": "Flying",
+          "defend": "Bug",
+          "truth": 2.0,
+          "answer": "super effective",
+          "p": 0.9963,
+          "correct": true
+        },
+        {
+          "attack": "Flying",
+          "defend": "Rock",
+          "truth": 0.5,
+          "answer": "not very effective",
+          "p": 0.6831,
+          "correct": true
+        },
+        {
+          "attack": "Flying",
+          "defend": "Ghost",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.983,
+          "correct": true
+        },
+        {
+          "attack": "Psychic",
+          "defend": "Normal",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9976,
+          "correct": true
+        },
+        {
+          "attack": "Psychic",
+          "defend": "Fire",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9998,
+          "correct": true
+        },
+        {
+          "attack": "Psychic",
+          "defend": "Water",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 1.0,
+          "correct": true
+        },
+        {
+          "attack": "Psychic",
+          "defend": "Grass",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.999,
+          "correct": true
+        },
+        {
+          "attack": "Psychic",
+          "defend": "Electric",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9999,
+          "correct": true
+        },
+        {
+          "attack": "Psychic",
+          "defend": "Ice",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9998,
+          "correct": true
+        },
+        {
+          "attack": "Psychic",
+          "defend": "Fighting",
+          "truth": 2.0,
+          "answer": "super effective",
+          "p": 0.84,
+          "correct": true
+        },
+        {
+          "attack": "Psychic",
+          "defend": "Poison",
+          "truth": 2.0,
+          "answer": "super effective",
+          "p": 0.9808,
+          "correct": true
+        },
+        {
+          "attack": "Psychic",
+          "defend": "Ground",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9999,
+          "correct": true
+        },
+        {
+          "attack": "Psychic",
+          "defend": "Flying",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9988,
+          "correct": true
+        },
+        {
+          "attack": "Psychic",
+          "defend": "Psychic",
+          "truth": 0.5,
+          "answer": "not very effective",
+          "p": 0.9879,
+          "correct": true
+        },
+        {
+          "attack": "Psychic",
+          "defend": "Bug",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.8602,
+          "correct": true
+        },
+        {
+          "attack": "Psychic",
+          "defend": "Rock",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9837,
+          "correct": true
+        },
+        {
+          "attack": "Psychic",
+          "defend": "Ghost",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.8755,
+          "correct": true
+        },
+        {
+          "attack": "Bug",
+          "defend": "Normal",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9743,
+          "correct": true
+        },
+        {
+          "attack": "Bug",
+          "defend": "Fire",
+          "truth": 0.5,
+          "answer": "not very effective",
+          "p": 0.7482,
+          "correct": true
+        },
+        {
+          "attack": "Bug",
+          "defend": "Water",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9967,
+          "correct": true
+        },
+        {
+          "attack": "Bug",
+          "defend": "Grass",
+          "truth": 2.0,
+          "answer": "super effective",
+          "p": 0.7688,
+          "correct": true
+        },
+        {
+          "attack": "Bug",
+          "defend": "Electric",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9939,
+          "correct": true
+        },
+        {
+          "attack": "Bug",
+          "defend": "Ice",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9791,
+          "correct": true
+        },
+        {
+          "attack": "Bug",
+          "defend": "Fighting",
+          "truth": 0.5,
+          "answer": "not very effective",
+          "p": 0.9203,
+          "correct": true
+        },
+        {
+          "attack": "Bug",
+          "defend": "Poison",
+          "truth": 2.0,
+          "answer": "super effective",
+          "p": 0.9834,
+          "correct": true
+        },
+        {
+          "attack": "Bug",
+          "defend": "Ground",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9565,
+          "correct": true
+        },
+        {
+          "attack": "Bug",
+          "defend": "Flying",
+          "truth": 0.5,
+          "answer": "not very effective",
+          "p": 0.9921,
+          "correct": true
+        },
+        {
+          "attack": "Bug",
+          "defend": "Psychic",
+          "truth": 2.0,
+          "answer": "not very effective",
+          "p": 0.5045,
+          "correct": false
+        },
+        {
+          "attack": "Bug",
+          "defend": "Bug",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9894,
+          "correct": true
+        },
+        {
+          "attack": "Bug",
+          "defend": "Rock",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.5857,
+          "correct": true
+        },
+        {
+          "attack": "Bug",
+          "defend": "Ghost",
+          "truth": 0.5,
+          "answer": "not very effective",
+          "p": 0.8914,
+          "correct": true
+        },
+        {
+          "attack": "Rock",
+          "defend": "Normal",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9914,
+          "correct": true
+        },
+        {
+          "attack": "Rock",
+          "defend": "Fire",
+          "truth": 2.0,
+          "answer": "super effective",
+          "p": 0.955,
+          "correct": true
+        },
+        {
+          "attack": "Rock",
+          "defend": "Water",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.8447,
+          "correct": true
+        },
+        {
+          "attack": "Rock",
+          "defend": "Grass",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9102,
+          "correct": true
+        },
+        {
+          "attack": "Rock",
+          "defend": "Electric",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9995,
+          "correct": true
+        },
+        {
+          "attack": "Rock",
+          "defend": "Ice",
+          "truth": 2.0,
+          "answer": "super effective",
+          "p": 0.8604,
+          "correct": true
+        },
+        {
+          "attack": "Rock",
+          "defend": "Fighting",
+          "truth": 0.5,
+          "answer": "not very effective",
+          "p": 0.5226,
+          "correct": true
+        },
+        {
+          "attack": "Rock",
+          "defend": "Poison",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9858,
+          "correct": true
+        },
+        {
+          "attack": "Rock",
+          "defend": "Ground",
+          "truth": 0.5,
+          "answer": "not very effective",
+          "p": 0.5907,
+          "correct": true
+        },
+        {
+          "attack": "Rock",
+          "defend": "Flying",
+          "truth": 2.0,
+          "answer": "super effective",
+          "p": 0.8614,
+          "correct": true
+        },
+        {
+          "attack": "Rock",
+          "defend": "Psychic",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9948,
+          "correct": true
+        },
+        {
+          "attack": "Rock",
+          "defend": "Bug",
+          "truth": 2.0,
+          "answer": "super effective",
+          "p": 0.7029,
+          "correct": true
+        },
+        {
+          "attack": "Rock",
+          "defend": "Rock",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9957,
+          "correct": true
+        },
+        {
+          "attack": "Rock",
+          "defend": "Ghost",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9926,
+          "correct": true
+        },
+        {
+          "attack": "Ghost",
+          "defend": "Normal",
+          "truth": 0.0,
+          "answer": "no effect",
+          "p": 0.9709,
+          "correct": true
+        },
+        {
+          "attack": "Ghost",
+          "defend": "Fire",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9995,
+          "correct": true
+        },
+        {
+          "attack": "Ghost",
+          "defend": "Water",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 1.0,
+          "correct": true
+        },
+        {
+          "attack": "Ghost",
+          "defend": "Grass",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9989,
+          "correct": true
+        },
+        {
+          "attack": "Ghost",
+          "defend": "Electric",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9999,
+          "correct": true
+        },
+        {
+          "attack": "Ghost",
+          "defend": "Ice",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9999,
+          "correct": true
+        },
+        {
+          "attack": "Ghost",
+          "defend": "Fighting",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.5472,
+          "correct": true
+        },
+        {
+          "attack": "Ghost",
+          "defend": "Poison",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9758,
+          "correct": true
+        },
+        {
+          "attack": "Ghost",
+          "defend": "Ground",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9995,
+          "correct": true
+        },
+        {
+          "attack": "Ghost",
+          "defend": "Flying",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9953,
+          "correct": true
+        },
+        {
+          "attack": "Ghost",
+          "defend": "Psychic",
+          "truth": 0.0,
+          "answer": "no effect",
+          "p": 0.7214,
+          "correct": true
+        },
+        {
+          "attack": "Ghost",
+          "defend": "Bug",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9398,
+          "correct": true
+        },
+        {
+          "attack": "Ghost",
+          "defend": "Rock",
+          "truth": 1.0,
+          "answer": "normal damage",
+          "p": 0.9958,
+          "correct": true
+        },
+        {
+          "attack": "Ghost",
+          "defend": "Ghost",
+          "truth": 2.0,
+          "answer": "super effective",
+          "p": 0.9013,
+          "correct": true
+        }
+      ]
+    }
+  },
+  "always_normal_pct": 61.2
+}

@@ -1,0 +1,274 @@
+{
+  "state": "fail_holdout14",
+  "system": "agents_memory",
+  "case": {
+    "case_id": 14,
+    "player_hp_percent": 49,
+    "player_speed": 116,
+    "player_types": [
+      "Fire"
+    ],
+    "enemy_hp_percent": 92,
+    "enemy_speed": 112,
+    "enemy_types": [
+      "Grass"
+    ],
+    "moves": [
+      {
+        "name": "Lick",
+        "type": "Ghost",
+        "power": 20,
+        "accuracy": 100,
+        "pp": 20
+      },
+      {
+        "name": "Vine Whip",
+        "type": "Grass",
+        "power": 35,
+        "accuracy": 100,
+        "pp": 26
+      },
+      {
+        "name": "Thunder",
+        "type": "Electric",
+        "power": 120,
+        "accuracy": 70,
+        "pp": 21
+      },
+      {
+        "name": "ThunderShock",
+        "type": "Electric",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 28
+      }
+    ]
+  },
+  "reference_action": "MOVE_3",
+  "action": "MOVE_4",
+  "baseline_action": "MOVE_2",
+  "analyst_model": "base",
+  "adapter": "rafaefe/qwen2.5-1.5b-gen1-type-analyst-lora",
+  "adapter_revision": "0de62cdead8ead1f889883cda8e719d859551a7d",
+  "facts": [
+    {
+      "attack": "Grass",
+      "defend": "Grass",
+      "decision": "ANSWER",
+      "query": null,
+      "passage_title": null,
+      "passage": null,
+      "line": null,
+      "line_probs": null,
+      "answer": "normal damage",
+      "multiplier": 1.0,
+      "move": "MOVE_2",
+      "revisions": 0,
+      "verified": null
+    },
+    {
+      "attack": "Electric",
+      "defend": "Grass",
+      "decision": "ANSWER",
+      "query": null,
+      "passage_title": null,
+      "passage": null,
+      "line": null,
+      "line_probs": null,
+      "answer": "super effective",
+      "multiplier": 2.0,
+      "move": "MOVE_4",
+      "revisions": 0,
+      "verified": null
+    }
+  ],
+  "prompts": {
+    "coordinator": {
+      "file": "d3/prompts/coordinator.v2.md",
+      "version": "v2",
+      "sha256": "aa1ba117fd58"
+    },
+    "analyst": {
+      "file": "d3/prompts/analyst.v3.md",
+      "version": "v3",
+      "sha256": "b0f20388d5aa"
+    },
+    "verifier": {
+      "file": "d3/prompts/verifier.v2.md",
+      "version": "v2",
+      "sha256": "6f31349eb680"
+    }
+  },
+  "messages": [
+    {
+      "step": 1,
+      "from": "environment",
+      "to": "coordinator",
+      "kind": "handoff",
+      "content": {
+        "state": "PLAYER\nHP: 49%\nTypes: Fire\nSpeed: 116\n\nOPPONENT\nHP: 92%\nTypes: Grass\nSpeed: 112\n\nAVAILABLE MOVES\nMOVE_1: Lick | Type=Ghost | Power=20 | Accuracy=100% | PP=20\nMOVE_2: Vine Whip | Type=Grass | Power=35 | Accuracy=100% | PP=26\nMOVE_3: Thunder | Type=Electric | Power=120 | Accuracy=70% | PP=21\nMOVE_4: ThunderShock | Type=Electric | Power=40 | Accuracy=100% | PP=28"
+      }
+    },
+    {
+      "step": 2,
+      "from": "coordinator",
+      "to": "coordinator",
+      "kind": "llm",
+      "content": {
+        "template": "plan",
+        "output": "PLAN: Move_2, Move_4",
+        "prompt": "PLAYER\nHP: 49%\nTypes: Fire\nSpeed: 116\n\nOPPONENT\nHP: 92%\nTypes: Grass\nSpeed: 112\n\nAVAILABLE MOVES\nMOVE_1: Lick | Type=Ghost | Power=20 | Accuracy=100% | PP=20\nMOVE_2: Vine Whip | Type=Grass | Power=35 | Accuracy=100% | PP=26\nMOVE_3: Thunder | Type=Electric | Power=120 | Accuracy=70% | PP=21\nMOVE_4: ThunderShock | Type=Electric | Power=40 | Accuracy=100% | PP=28\n\nA move with PP=0 cannot be used. List every move that can be used; each one will be sent to the Type Analyst.\nAnswer in one line exactly like: PLAN: MOVE_1, MOVE_2, MOVE_3, MOVE_4"
+      }
+    },
+    {
+      "step": 3,
+      "from": "coordinator",
+      "to": "analyst",
+      "kind": "handoff",
+      "content": {
+        "move": "MOVE_2",
+        "attack": "Grass",
+        "defend": "Grass"
+      }
+    },
+    {
+      "step": 4,
+      "from": "analyst",
+      "to": "analyst",
+      "kind": "llm",
+      "content": {
+        "template": "answer_memory",
+        "output": "normal damage",
+        "probs": {
+          "super effective": 0.0303,
+          "normal damage": 0.9438,
+          "not very effective": 0.0244,
+          "no effect": 0.0015
+        },
+        "prompt": "Question: how effective is a Grass-type attack against a Grass-type Pokemon?\n\nAnswer with exactly one of these phrases: super effective, normal damage, not very effective, no effect."
+      }
+    },
+    {
+      "step": 5,
+      "from": "analyst",
+      "to": "coordinator",
+      "kind": "handoff",
+      "content": {
+        "move": "MOVE_2",
+        "attack": "Grass",
+        "defend": "Grass",
+        "answer": "normal damage",
+        "multiplier": 1.0,
+        "verified": null,
+        "revisions": 0
+      }
+    },
+    {
+      "step": 6,
+      "from": "coordinator",
+      "to": "analyst",
+      "kind": "handoff",
+      "content": {
+        "move": "MOVE_4",
+        "attack": "Electric",
+        "defend": "Grass"
+      }
+    },
+    {
+      "step": 7,
+      "from": "analyst",
+      "to": "analyst",
+      "kind": "llm",
+      "content": {
+        "template": "answer_memory",
+        "output": "super effective",
+        "probs": {
+          "super effective": 0.4589,
+          "normal damage": 0.3103,
+          "not very effective": 0.2221,
+          "no effect": 0.0086
+        },
+        "prompt": "Question: how effective is a Electric-type attack against a Grass-type Pokemon?\n\nAnswer with exactly one of these phrases: super effective, normal damage, not very effective, no effect."
+      }
+    },
+    {
+      "step": 8,
+      "from": "analyst",
+      "to": "coordinator",
+      "kind": "handoff",
+      "content": {
+        "move": "MOVE_4",
+        "attack": "Electric",
+        "defend": "Grass",
+        "answer": "super effective",
+        "multiplier": 2.0,
+        "verified": null,
+        "revisions": 0
+      }
+    },
+    {
+      "step": 9,
+      "from": "coordinator",
+      "to": "calculator",
+      "kind": "tool_call",
+      "content": {
+        "effectiveness": {
+          "MOVE_2": 1.0,
+          "MOVE_4": 2.0
+        }
+      }
+    },
+    {
+      "step": 10,
+      "from": "calculator",
+      "to": "coordinator",
+      "kind": "tool_result",
+      "content": [
+        {
+          "action": "MOVE_1",
+          "name": "Lick",
+          "score": null
+        },
+        {
+          "action": "MOVE_2",
+          "name": "Vine Whip",
+          "score": 35.0
+        },
+        {
+          "action": "MOVE_3",
+          "name": "Thunder",
+          "score": null
+        },
+        {
+          "action": "MOVE_4",
+          "name": "ThunderShock",
+          "score": 80.0
+        }
+      ]
+    },
+    {
+      "step": 11,
+      "from": "coordinator",
+      "to": "coordinator",
+      "kind": "llm",
+      "content": {
+        "template": "final",
+        "output": "MOVE_4",
+        "probs": {
+          "MOVE_2": 0.1615,
+          "MOVE_4": 0.8385
+        },
+        "prompt": "PLAYER\nHP: 49%\nTypes: Fire\nSpeed: 116\n\nOPPONENT\nHP: 92%\nTypes: Grass\nSpeed: 112\n\nAVAILABLE MOVES\nMOVE_1: Lick | Type=Ghost | Power=20 | Accuracy=100% | PP=20\nMOVE_2: Vine Whip | Type=Grass | Power=35 | Accuracy=100% | PP=26\nMOVE_3: Thunder | Type=Electric | Power=120 | Accuracy=70% | PP=21\nMOVE_4: ThunderShock | Type=Electric | Power=40 | Accuracy=100% | PP=28\n\nThe Type Analyst and the damage calculator produced this table.\nscore = power x accuracy x STAB x type effectiveness.\nMOVE_4 ThunderShock (Electric): power 40, accuracy 100%, STAB 1.0, effectiveness x2 -> score 80\nMOVE_2 Vine Whip (Grass): power 35, accuracy 100%, STAB 1.0, effectiveness x1 -> score 35\nMOVE_3 Thunder (Electric): not analyzed\nMOVE_1 Lick (Ghost): not analyzed\n\nRows are sorted from highest to lowest score, so the first row is the best move. Reply with the label of the first row."
+      }
+    },
+    {
+      "step": 12,
+      "from": "coordinator",
+      "to": "environment",
+      "kind": "stop",
+      "content": {
+        "action": "MOVE_4"
+      }
+    }
+  ]
+}

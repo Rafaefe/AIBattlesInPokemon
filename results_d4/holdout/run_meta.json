@@ -1,0 +1,41 @@
+{
+  "sessions": [
+    {
+      "systems": [
+        "direct",
+        "decomposed_words",
+        "agents_full",
+        "agents_memory",
+        "agents_ft"
+      ],
+      "wall_clock_seconds": 351.6,
+      "finished_at": "2026-11-28 19:40:44",
+      "llm_calls": {
+        "generate": 514,
+        "choose": 1647,
+        "cache_hits": 5523
+      }
+    }
+  ],
+  "set": "holdout",
+  "seed": 20260927,
+  "n_states": 50,
+  "model": {
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": null,
+    "n_params": 1543714304,
+    "device": "cuda",
+    "gpu": "Tesla T4",
+    "dtype": "torch.float32",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.22.1",
+    "system_prompt": "You are an AI playing Pokemon Blue.",
+    "decoding": "greedy (do_sample=False), default generation config otherwise",
+    "adapter": "rafaefe/qwen2.5-1.5b-gen1-type-analyst-lora",
+    "adapter_revision": "0de62cdead8ead1f889883cda8e719d859551a7d",
+    "calls_finetuned": {
+      "generate": 0,
+      "choose": 694
+    }
+  }
+}

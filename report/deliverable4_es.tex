@@ -121,7 +121,7 @@
 
 % ============================================================ 3. ENTRENAMIENTO
 \heading{3. Entrenamiento}
-{\scriptsize LoRA $r{=}\loraR$, $\alpha{=}\loraAlpha$, dropout \loraDrop\ en q,k,v,o,gate,up,down (\nTrainable\,M par\'ametros, \pctTrainable\,\%); \epochs\ \'epocas (\steps\ pasos), lr $\lr$ con warmup 5\,\% + coseno, batch \batch, AdamW, fp32, semilla \seed. P\'erdida solo en los tokens de la respuesta. \textbf{\gpu, \trainMin\ min} (\libs).\par}
+{\scriptsize LoRA $r{=}\loraR$, $\alpha{=}\loraAlpha$, dropout \loraDrop\ en q,k,v,o,gate,up,down (\nTrainable\,M par\'ametros, \pctTrainable\,\%); \epochs\ \'epocas (\steps\ pasos), lr $\lr$ con warmup 5\,\% + coseno, batch \batch\ (micro-batches de 4 con acumulaci\'on), AdamW, fp32, semilla \seed. P\'erdida solo en los tokens de la respuesta. \textbf{\gpu, \trainMin\ min} (\libs).\par}
 \vspace{0.5mm}
 {\centering\includegraphics[width=0.93\linewidth]{../d4/training/loss_curve.png}\par}
 {\scriptsize P\'erdida de entrenamiento \lossStart\,$\to$\,\lossEnd; validaci\'on \valStart\,$\to$\,\valEnd. Exactitud en las redacciones de validaci\'on: \valAccStart\,\%\,$\to$\,\valAccEnd\,\%.\par}
@@ -129,7 +129,7 @@
 \columnbreak
 % ============================================================ RESULTADO
 \begin{keybox}{Resultado en breve}
-\ph{redactar con las cifras}: el Analista ajustado acierta \factsFt/196 hechos (base: \factsBase/196) con la pregunta que no vio. El sistema pasa de \accMemA\,\% (control, Analista base) a \textbf{\accFtA\,\%} en \nAll\ estados (gana/pierde \winMemA/\lossMemA, $p{=}\pMemA$); frente al D3 (\accFullA\,\%): \winFullA/\lossFullA\ ($p{=}\pFullA$), con \callsFt\ llamadas por estado en vez de \callsFull.
+Los pesos nuevos le dan al Analista lo que el prompting no le dio: \textbf{\factsFt/196 hechos} con una pregunta que no vio (base: \factsBase/196, por debajo de responder siempre $\times$1). El \emph{mismo} sistema pasa de \accMemA\,\% con el Analista base a \textbf{\accFtA\,\%} en \nAll\ estados (gana/pierde \winMemA/\lossMemA, $p{=}\pMemA$) y a \accFtT\,\% en los 50 estados nuevos del D4. Iguala o supera al D3 (\accFullA\,\%; \winFullA/\lossFullA, $p{=}\pFullA$, no significativo) sin nota ni Verificador: \callsFt\ llamadas por estado en vez de \callsFull, y \secsFt\,s en vez de \secsFull\,s.
 \end{keybox}
 
 % ============================================================ 4. RESULTADOS
@@ -164,15 +164,16 @@ base & \factsBase/196 (\factsPctBase\,\%) & \factsBaseTwo & \factsBaseOne & \fac
 {\scriptsize Responder siempre ``normal damage'' acierta \factsAlwaysOne\,\%. En los \nAll\ estados el Analista ajustado dio \nFacts\ hechos: \factsRightFt\,\% correctos (control \factsRightMem\,\%, D3 con nota \factsRightFull\,\%); frente al control corrige \fixedFt\ y da\~na \brokenFt.\par}
 
 % ============================================================ 6. FALLO
-\begin{failbox}{6. Caso de fallo: estado \fcId\ (\fcDiff)}
-\footnotesize Eligi\'o \fcChosen; el \'optimo era \fcRef: pierde el \fcRegret\,\% del score. Causa: \fcCause. \ph{explicar con la traza} (\texttt{traces/d4\_fail\_\ldots}). Fallos del sistema ajustado: \nFailFt\ (\failCauses); control: \nFailMem.
+\begin{failbox}{6. Caso de fallo: estado holdout:11 (EASY)}
+\footnotesize Rival Water; el \'optimo es Thunder (Electric, score 168). El Analista ajustado respondi\'o Electric$\to$Water ``not very effective'' (Gen I: $\times$2) con P$\,{=}\,$0{,}43, cuando en los hechos que aprendi\'o su P supera 0{,}99. Thunder qued\'o en 42 y el sistema eligi\'o Psybeam (65): pierde el 61\,\% del score (\texttt{traces/d4\_fail\_holdout11\_agents\_ft.json}; el control acert\'o). \textbf{Por qu\'e:} es uno de los \nWrongFt\ pares que el adaptador no fij\'o; 5 de ellos son $\times$2 respondidos como $\times$\textonehalf, y en la fila de Electric las dos listas tienen tipos vecinos (\,$\times$2: Water, Flying; $\times$\textonehalf: Electric, Grass). Como Thunder/Thunderbolt contra Water aparece seguido, este \emph{solo} hecho causa 5 de los \nFailFt\ fallos. La p\'erdida de validaci\'on segu\'ia bajando al final: con m\'as \'epocas probablemente se fija. Fallos del ajustado: \nFailFt\ (\failCauses); control: \nFailMem.
 \end{failbox}
 
 % ============================================================ 7. LIMITES
 \heading{7. L\'imites}
 \begin{itemize}
 \item \textbf{Memoriza, no razona:} el adaptador sabe los 196 pares de la Gen I y nada m\'as; un tipo o una generaci\'on nueva exigir\'ia reentrenar (la recuperaci\'on del D3 solo exig\'ia cambiar la nota).
-\item \textbf{El ajuste fino arregla el hecho, no la decisi\'on:} los fallos que quedan son del Coordinador (plan incompleto, se aparta del m\'aximo), que sigue con el modelo base.
+\item \textbf{El ajuste fino arregla el hecho, no la decisi\'on:} 16 de los \nFailFt\ fallos son del Coordinador (plan incompleto o se aparta del m\'aximo), que sigue con el modelo base; es el siguiente agente a ajustar.
+\item \textbf{D4 vs D3 no es significativo} ($p{=}\pFullA$): la ganancia frente al D3 es de costo (\callsFt\ vs \callsFull\ llamadas), no de exactitud demostrada.
 \item Como en D1--D3, solo da\~no inmediato: no usa HP, velocidad ni estados alterados.
 \end{itemize}
 \end{multicols}
