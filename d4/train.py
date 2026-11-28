@@ -65,24 +65,35 @@ def collate(batch: List[Dict], pad_id: int, torch):
     return ids, labels, mask
 
 
-def mean_loss(model, examples: List[Dict], pad_id: int, torch, device, batch_size: int = 32) -> float:
+def answer_logprobs(model, batch: List[Dict], pad_id: int, torch, device):
+    """
+    log P de cada token de la respuesta, por secuencia. El log-softmax se calcula SOLO en las
+    posiciones de la respuesta (unas pocas por secuencia), no sobre las ~100 x 152k del vocabulario:
+    asi la evaluacion cabe en la T4 junto al modelo en fp32.
+    """
+    ids, labels, mask = (t.to(device) for t in collate(batch, pad_id, torch))
+    logits = model(input_ids=ids, attention_mask=mask).logits[:, :-1]
+    target = labels[:, 1:]
+    rows, cols = (target != -100).nonzero(as_tuple=True)
+    logp = torch.log_softmax(logits[rows, cols].float(), -1).gather(1, target[rows, cols][:, None])[:, 0]
+    per_seq = torch.zeros(len(batch), device=device).index_add_(0, rows, logp)
+    return per_seq, len(rows)
+
+
+def mean_loss(model, examples: List[Dict], pad_id: int, torch, device, batch_size: int = 8) -> float:
     model.eval()
     total, tokens = 0.0, 0
     with torch.no_grad():
         for i in range(0, len(examples), batch_size):
-            ids, labels, mask = (t.to(device) for t in collate(examples[i:i + batch_size], pad_id, torch))
-            logits = model(input_ids=ids, attention_mask=mask).logits[:, :-1].float()
-            target = labels[:, 1:]
-            loss = torch.nn.functional.cross_entropy(logits.reshape(-1, logits.size(-1)), target.reshape(-1),
-                                                     ignore_index=-100, reduction="sum")
-            total += loss.item()
-            tokens += (target != -100).sum().item()
+            per_seq, n = answer_logprobs(model, examples[i:i + batch_size], pad_id, torch, device)
+            total -= per_seq.sum().item()
+            tokens += n
     model.train()
     return total / tokens
 
 
 def choice_accuracy(model, tokenizer, rows: List[Dict], end_ids: set, pad_id: int, torch, device,
-                    batch_size: int = 64) -> float:
+                    batch_size: int = 8) -> float:
     """Exactitud con la misma regla que d2.llm.choose(): gana la frase con mayor log P(frase + fin)."""
     model.eval()
     seqs = []
@@ -92,11 +103,8 @@ def choice_accuracy(model, tokenizer, rows: List[Dict], end_ids: set, pad_id: in
     scores = []
     with torch.no_grad():
         for i in range(0, len(seqs), batch_size):
-            ids, labels, mask = (t.to(device) for t in collate(seqs[i:i + batch_size], pad_id, torch))
-            logp = torch.log_softmax(model(input_ids=ids, attention_mask=mask).logits[:, :-1].float(), -1)
-            target = labels[:, 1:]
-            picked = logp.gather(2, target.clamp(min=0)[..., None])[..., 0] * (target != -100)
-            scores += picked.sum(1).tolist()
+            per_seq, _ = answer_logprobs(model, seqs[i:i + batch_size], pad_id, torch, device)
+            scores += per_seq.tolist()
     model.train()
     right = 0
     for k, r in enumerate(rows):
@@ -179,6 +187,7 @@ def main() -> None:
     parser.add_argument("--epochs", type=int, default=3)
     parser.add_argument("--lr", type=float, default=2e-4)
     parser.add_argument("--batch", type=int, default=16)
+    parser.add_argument("--micro-batch", type=int, default=4, help="acumulacion de gradiente (memoria de la T4)")
     parser.add_argument("--r", type=int, default=16)
     parser.add_argument("--alpha", type=int, default=32)
     parser.add_argument("--dropout", type=float, default=0.05)
@@ -228,7 +237,7 @@ def main() -> None:
                                               0.5 * (1 + math.cos(math.pi * (s - warmup) / max(1, total_steps - warmup))))
 
     log = {"model": args.model, "model_revision": revision, "method": "LoRA", "target_modules": TARGET_MODULES,
-           "hyperparameters": {k: getattr(args, k) for k in ("epochs", "lr", "batch", "r", "alpha", "dropout",
+           "hyperparameters": {k: getattr(args, k) for k in ("epochs", "lr", "batch", "micro_batch", "r", "alpha", "dropout",
                                                               "warmup", "seed", "max_steps")},
            "optimizer": "AdamW (weight_decay 0), linear warmup + cosine decay", "precision": "fp32",
            "loss": "cross-entropy on assistant answer tokens (+ <|im_end|>) only",
@@ -252,9 +261,16 @@ def main() -> None:
         for i in range(0, len(order), args.batch):
             if step >= total_steps:
                 break
-            ids, labels, mask = (t.to(device) for t in collate([train[j] for j in order[i:i + args.batch]], pad_id, torch))
-            loss = model(input_ids=ids, attention_mask=mask, labels=labels).loss
-            loss.backward()
+            batch = [train[j] for j in order[i:i + args.batch]]
+            n_tokens = sum(sum(l != -100 for l in b["labels"][1:]) for b in batch)
+            loss_sum = 0.0
+            # micro-batches con acumulacion: mismo gradiente que el batch completo (media por token)
+            for k in range(0, len(batch), args.micro_batch):
+                per_seq, _ = answer_logprobs(model, batch[k:k + args.micro_batch], pad_id, torch, device)
+                micro = -per_seq.sum() / n_tokens
+                micro.backward()
+                loss_sum += micro.item()
+            loss = torch.tensor(loss_sum)
             torch.nn.utils.clip_grad_norm_([p for p in model.parameters() if p.requires_grad], 1.0)
             optim.step()
             sched.step()
