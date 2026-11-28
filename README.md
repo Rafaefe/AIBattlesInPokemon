@@ -19,6 +19,118 @@ con la tabla de tipos de la **Generación I**.
 
 ---
 
+## Deliverable 4 — ajuste fino del Analista de tipos
+
+**Adaptador LoRA (Hugging Face):** [`rafaefe/qwen2.5-1.5b-gen1-type-analyst-lora`](https://huggingface.co/rafaefe/qwen2.5-1.5b-gen1-type-analyst-lora) · **Video:** `VIDEO_PENDIENTE` ·
+**Documento técnico:** [`report/Deliverable4_Group4.pdf`](report/Deliverable4_Group4.pdf) (fuente:
+[`report/deliverable4_es.tex`](report/deliverable4_es.tex)) · **Colab:** [`notebooks/D4_colab.ipynb`](notebooks/D4_colab.ipynb)
+
+### Qué agente se ajusta y por qué
+
+El **Analista de tipos**. Evidencia de las trazas del D3 (`results_d3/summary.md`, 100 estados):
+
+- 16 de los 23 fallos del sistema completo se deben a un **hecho de tipo erróneo**, que es la
+  salida del Analista; los otros 7 son del Coordinador.
+- De memoria (ablación sin recuperación) el Analista acierta el **31,9 %** de los hechos; responder
+  siempre ×1 daría 66,1 %. El modelo no sabe la tabla de la Gen I.
+- **El prompting dejó de ayudar:** cambiar el formato cambió la respuesta *constante*, no el
+  hecho (D2: "0.5" en 122/122 pares con números, "normal damage" 87 % con palabras; D3 v1→v2).
+  Lo único que funcionó fue poner la tabla en el contexto (recuperación), a 52,8 llamadas por
+  estado y con errores nuevos de lectura: el bucle del Verificador dañó 46 hechos.
+
+Lo que falta es **conocimiento** (196 hechos), y eso es lo que el ajuste fino mete en los pesos.
+El Coordinador sigue con el modelo base.
+
+```
+estado ─► COORDINADOR (base) ──(tipo mov., tipo rival)──► ★ ANALISTA DE TIPOS (base + LoRA)
+             ▲                                                │ frase del juego, de memoria
+             │◄──────────── hechos ×2/×1/×½/×0 ───────────────┘
+             ├──► [calculadora] ──► tabla ordenada
+             └──► MOVE_N  (PARADA)          (type_lookup y Verificador del D3: ya no se usan)
+```
+
+Un solo `Qwen/Qwen2.5-1.5B-Instruct` en memoria con el adaptador encima: el adaptador se
+**enciende solo para el Analista** del sistema ajustado y está apagado para todo lo demás
+([`d4/llm.py`](d4/llm.py); un test lo verifica).
+
+| Agente | Modelo | Prompt (versionado) |
+|---|---|---|
+| Coordinador | base | [`d3/prompts/coordinator.v2.md`](d3/prompts/coordinator.v2.md) |
+| ★ Analista de tipos | **base + LoRA** (control: base) | [`d3/prompts/analyst.v3.md`](d3/prompts/analyst.v3.md) |
+| (Verificador, D3) | base | [`d3/prompts/verifier.v2.md`](d3/prompts/verifier.v2.md) — no participa en el D4 |
+
+### Datos de entrenamiento ([`d4/data/`](d4/data), script [`d4/data.py`](d4/data.py))
+
+- **Fuente:** los 14 × 14 = 196 pares (atacante, defensor) de los tipos que usan los estados.
+- **Tamaño:** 196 × 10 redacciones = **1.960 ejemplos** de entrenamiento (1.200 normal damage,
+  360 super effective, 340 not very effective, 60 no effect) y 196 × 2 redacciones = 392 de
+  validación. Cada ejemplo es un chat con el system prompt del Analista (`analyst.v3`).
+- **Cómo se produjo cada salida correcta:** regla determinista desde la tabla Gen I de
+  `d2/ground_truth.py` (×2 → "super effective", ×1 → "normal damage", ×0,5 → "not very
+  effective", ×0 → "no effect"). **Ningún modelo generó salidas.** Las redacciones las escribió el equipo.
+- **Revisión a mano:** muestra estratificada fija de 40 ejemplos en
+  [`d4/data/hand_check_sample.csv`](d4/data/hand_check_sample.csv), revisada contra una tabla
+  Gen I externa al código (columnas `checked_label`, `agrees`, `checked_by`).
+- **Separación de la evaluación:** (1) los datos no contienen estados de combate, que son la
+  unidad evaluada; (2) la pregunta exacta que el sistema le hace al Analista no está en los datos
+  (`test_eval_prompt_never_in_training`); (3) 50 estados **nuevos** del D4 (semilla 20261128),
+  fijados antes de entrenar y distintos de los del D1–D3 (`test_new_d4_states_are_not_states_of_d1_to_d3`).
+  La tabla es un universo cerrado: los pares que aparecen en la evaluación están en el
+  entrenamiento, con otras palabras. Es intencional: el objetivo es que el agente *sepa* la tabla.
+
+### Entrenamiento ([`d4/train.py`](d4/train.py))
+
+LoRA r = 16, α = 32, dropout 0,05 sobre q, k, v, o, gate, up, down; 3 épocas, lr 2·10⁻⁴ (warmup
+5 % + coseno), batch 16, AdamW, fp32, semilla 20261128. Pérdida solo sobre los tokens de la
+respuesta (la frase + `<|im_end|>`), lo mismo que puntúa la decodificación restringida al
+evaluar. Hardware, tiempo y curvas: [`d4/training/train_log.json`](d4/training/train_log.json) y
+[`d4/training/loss_curve.png`](d4/training/loss_curve.png).
+
+### Resultados (`results_d4/summary.md`)
+
+RESULTADOS_PENDIENTES
+
+### Reproducir lo que muestra el video
+
+```bash
+pip install -r requirements-d4.txt
+python -m pytest -q tests                                  # lógica, con modelos falsos (sin GPU)
+python -m d4.data                                          # reconstruye d4/data/ (idéntico al versionado)
+python -m d4.train --push <usuario>/<repo>                 # entrena y publica el adaptador (T4: ver train_log)
+python -m d4.evaluate --adapter rafaefe/qwen2.5-1.5b-gen1-type-analyst-lora          # 150 estados × 5 sistemas + Analista solo -> results_d4/
+python -m d4.report results_d4                             # recalcula las cifras desde los archivos
+python -m d4.demo --adapter rafaefe/qwen2.5-1.5b-gen1-type-analyst-lora              # estado NUEVO: Analista base vs ajustado, en vivo
+python -m d4.demo --adapter rafaefe/qwen2.5-1.5b-gen1-type-analyst-lora --seed N     # reproduce un estado del video
+python -m d4.demo --adapter rafaefe/qwen2.5-1.5b-gen1-type-analyst-lora --replay test4:7 --with-d3
+python report/fill_d4.py && cd report && pdflatex deliverable4_es.tex
+```
+
+En Colab (T4): [`notebooks/D4_colab.ipynb`](notebooks/D4_colab.ipynb) hace todo lo anterior y
+carga el adaptador **desde Hugging Face**, de modo que las cifras salen de los pesos publicados
+(el commit del adaptador queda en `results_d4/*/run_meta.json`).
+
+**Trazas.** `d4.evaluate` guarda todos los mensajes entre agentes de cada estado en
+`results_d4/<conjunto>/traces/<sistema>.jsonl`. La demo guarda la traza completa, con cada prompt,
+en `traces/d4_<estado>_<sistema>.json` (estados del video y caso de fallo).
+
+### Estructura (D4)
+
+```
+d4/
+  data.py        construye el dataset (pares de tipos x redacciones, etiquetas por regla)
+  data/          train.jsonl, val.jsonl, stats.json, hand_check_sample.csv
+  train.py       ajuste fino LoRA, registro de perdidas, publicacion en Hugging Face
+  training/      train_log.json, loss_curve.png, model_card.md (de la corrida publicada)
+  llm.py         un modelo con el adaptador encendido solo para el Analista ajustado
+  facts.py       el Analista solo: 196 pares, base vs ajustado
+  evaluate.py    D1 B0, D2 S2, D3, control y D4 sobre 150 estados
+  report.py      cifras, tests pareados, diagnostico y fallos, desde los archivos
+  demo.py        el mismo estado con el Analista base y el ajustado, mensajes en vivo
+tests/test_d4.py tests del dataset, de la separacion y del enrutamiento del adaptador
+```
+
+---
+
 ## Deliverable 3 — un sistema de agentes
 
 **Video:** <https://youtu.be/Nv8rG45ehWA> · **Documento técnico:**

@@ -1,0 +1,28 @@
+{
+  "source": "Gen I type chart (d2/ground_truth.py), 14 x 14 type pairs",
+  "labeling": "deterministic rule: multiplier -> game phrase; no model-generated outputs",
+  "analyst_prompt": "d3/prompts/analyst.v3.md",
+  "templates": {
+    "train": 10,
+    "val": 2
+  },
+  "pairs": 196,
+  "train": {
+    "examples": 1960,
+    "labels": {
+      "normal damage": 1200,
+      "super effective": 360,
+      "not very effective": 340,
+      "no effect": 60
+    }
+  },
+  "val": {
+    "examples": 392,
+    "labels": {
+      "normal damage": 240,
+      "super effective": 72,
+      "not very effective": 68,
+      "no effect": 12
+    }
+  }
+}

@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 .pytest_cache/
+
+# D4: el adaptador se publica en Hugging Face, no en git
+d4/adapter/

@@ -50,6 +50,10 @@ class Config:
     verifier: bool = True       # Verificador + bucle de revision
     decomposition: bool = True  # Coordinador -> Analista por par (False: todo en una llamada)
     ranking: bool = True        # Coordinador ve la tabla ordenada por score (False: orden original)
+    # D4: version del prompt del Analista y si el Analista usa los pesos ajustados (adaptador LoRA).
+    # Los sistemas del D3 no cambian: usan analyst.v2 y el modelo base.
+    analyst_prompt: str = "v2"
+    finetuned: bool = False
 
 
 CONFIGS = {
@@ -59,7 +63,15 @@ CONFIGS = {
     "no_verifier": Config("no_verifier", verifier=False),
     "no_decomposition": Config("no_decomposition", decomposition=False),
     "no_ranking": Config("no_ranking", ranking=False),
+    # D4 (sistema de agentes con el Analista que responde de memoria, sin nota ni Verificador):
+    # "memory" es el CONTROL con el Analista base; "ft" es el mismo sistema con el Analista ajustado.
+    "memory": Config("memory", rag=False, verifier=False, analyst_prompt="v3"),
+    "ft": Config("ft", rag=False, verifier=False, analyst_prompt="v3", finetuned=True),
 }
+
+
+def prompt_versions(cfg: Config) -> Dict[str, str]:
+    return {**PROMPT_VERSIONS, "analyst": cfg.analyst_prompt}
 
 
 # ------------------------------------------------------------------- traza --
@@ -86,9 +98,9 @@ class Agent:
 
     name = "agent"
 
-    def __init__(self, llm, prompt_name: str, trace: Trace):
+    def __init__(self, llm, prompt_name: str, trace: Trace, version: Optional[str] = None):
         self.llm, self.trace = llm, trace
-        self.prompt = load_prompt(prompt_name, PROMPT_VERSIONS[prompt_name])
+        self.prompt = load_prompt(prompt_name, version or PROMPT_VERSIONS[prompt_name])
         self.system = self.prompt.sections["system"]
 
     def _log_llm(self, section: str, prompt: str, output, extra: Optional[Dict] = None) -> None:
@@ -132,7 +144,7 @@ class TypeAnalyst(Agent):
     name = "analyst"
 
     def __init__(self, llm, trace: Trace, lookup: TypeLookup, cfg: Config):
-        super().__init__(llm, "analyst", trace)
+        super().__init__(llm, "analyst", trace, cfg.analyst_prompt)
         self.lookup, self.cfg = lookup, cfg
 
     def analyze(self, attack: str, defend: str, rejection: Optional[Dict] = None) -> Dict:
@@ -269,8 +281,14 @@ class Coordinator(Agent):
 # ------------------------------------------------------------------ sistema --
 
 def run_agents(llm, case: Dict, cfg: Config = CONFIGS["full"], keep_prompts: bool = False,
-               on_message: Optional[Callable[[Dict], None]] = None) -> Decision:
-    """Un combate completo. `case` es public_view(case): sin respuesta ni dificultad."""
+               on_message: Optional[Callable[[Dict], None]] = None, analyst_llm=None) -> Decision:
+    """
+    Un combate completo. `case` es public_view(case): sin respuesta ni dificultad.
+    D4: `analyst_llm` es el modelo del Analista cuando difiere del resto (los pesos ajustados);
+    un sistema con cfg.finetuned lo exige, para que nunca corra con el Analista base por error.
+    """
+    if cfg.finetuned and analyst_llm is None:
+        raise ValueError(f"config {cfg.name!r} needs analyst_llm (the fine-tuned Analyst)")
     t0 = time.perf_counter()
     trace = Trace(keep_prompts=keep_prompts, on_message=on_message)
     lookup = TypeLookup()
@@ -282,7 +300,8 @@ def run_agents(llm, case: Dict, cfg: Config = CONFIGS["full"], keep_prompts: boo
         action = coordinator.single(case, lookup)
         rows = []
     else:
-        analyst, verifier = TypeAnalyst(llm, trace, lookup, cfg), Verifier(llm, trace, cfg)
+        analyst = TypeAnalyst(analyst_llm or llm, trace, lookup, cfg)
+        verifier = Verifier(llm, trace, cfg)
         plan = coordinator.plan(case)
         effectiveness: Dict[int, Optional[float]] = {}
         for i in plan:
@@ -326,7 +345,8 @@ def run_agents(llm, case: Dict, cfg: Config = CONFIGS["full"], keep_prompts: boo
     trace.log("coordinator", "environment", "stop", {"action": action})
     detail = {"config": asdict(cfg), "facts": facts, "calculator": rows,
               "calculator_best": calculator_best(rows) if rows else None,
-              "prompts": {a: load_prompt(a, v).describe() for a, v in PROMPT_VERSIONS.items()},
+              "prompts": {a: load_prompt(a, v).describe() for a, v in prompt_versions(cfg).items()},
+              "analyst_model": getattr(analyst_llm, "name", None) if analyst_llm is not None else "base",
               "messages": trace.messages}
     return Decision(f"agents_{cfg.name}", action, strict_parse(action, case), semantic_parse(action, case),
                     trace.llm_calls(), time.perf_counter() - t0, detail)
