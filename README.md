@@ -21,7 +21,7 @@ con la tabla de tipos de la **Generación I**.
 
 ## Deliverable 4 — ajuste fino del Analista de tipos
 
-**Adaptador LoRA (Hugging Face):** [`rafaefe/qwen2.5-1.5b-gen1-type-analyst-lora`](https://huggingface.co/rafaefe/qwen2.5-1.5b-gen1-type-analyst-lora) · **Video:** `VIDEO_PENDIENTE` ·
+**Adaptador LoRA (Hugging Face):** [`rafaefe/qwen2.5-1.5b-gen1-type-analyst-lora`](https://huggingface.co/rafaefe/qwen2.5-1.5b-gen1-type-analyst-lora) · **Video:** <https://youtu.be/lVBVokye1EE> ·
 **Documento técnico:** [`report/Deliverable4_Group4.pdf`](report/Deliverable4_Group4.pdf) (fuente:
 [`report/deliverable4_es.tex`](report/deliverable4_es.tex)) · **Colab:** [`notebooks/D4_colab.ipynb`](notebooks/D4_colab.ipynb)
 
@@ -118,7 +118,8 @@ Colab, Tesla T4, fp32. Adaptador cargado **desde Hugging Face**, commit `0de62cd
   el adaptador no fijó, y como Thunder/Thunderbolt contra Water es frecuente, causa 5 de los 23
   fallos. Los otros 16 fallos son del Coordinador, que sigue con el modelo base: 8 por plan incompleto y 8 por apartarse del
   máximo de la calculadora (ejemplo con traza: `traces/d4_fail_holdout14_*.json`).
-- **Trazas del video:** `traces/d4_seed753190_agents_{memory,ft}.json` (estado nuevo, semilla 753190).
+- **Trazas del video:** `traces/d4_seed753190_agents_{memory,ft}.json` (estado nuevo, semilla 753190); el estado
+  `test4:2` está en `results_d4/test4/traces/` y el caso de fallo es `holdout:11`.
 
 ### Reproducir lo que muestra el video
 
