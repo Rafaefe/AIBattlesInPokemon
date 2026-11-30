@@ -1,0 +1,41 @@
+id,attack,defend,dataset_label,checked_label,agrees,checked_by
+T04-Electric-Fire,Electric,Fire,normal damage,normal damage,yes,Pedro Dañobeytia
+T04-Rock-Electric,Rock,Electric,normal damage,normal damage,yes,Pedro Dañobeytia
+V01-Flying-Normal,Flying,Normal,normal damage,normal damage,yes,Pedro Dañobeytia
+V01-Grass-Ground,Grass,Ground,super effective,super effective,yes,Pedro Dañobeytia
+T04-Fighting-Psychic,Fighting,Psychic,not very effective,not very effective,yes,Pedro Dañobeytia
+V01-Fighting-Electric,Fighting,Electric,normal damage,normal damage,yes,Pedro Dañobeytia
+T08-Normal-Water,Normal,Water,normal damage,normal damage,yes,Pedro Dañobeytia
+T06-Bug-Fighting,Bug,Fighting,not very effective,not very effective,yes,Pedro Dañobeytia
+T02-Fighting-Poison,Fighting,Poison,not very effective,not very effective,yes,Pedro Dañobeytia
+T09-Fighting-Ghost,Fighting,Ghost,no effect,no effect,yes,Pedro Dañobeytia
+T06-Ice-Water,Ice,Water,not very effective,not very effective,yes,Pedro Dañobeytia
+T09-Ground-Fire,Ground,Fire,super effective,super effective,yes,Pedro Dañobeytia
+T10-Ghost-Normal,Ghost,Normal,no effect,no effect,yes,Pedro Dañobeytia
+T03-Fire-Normal,Fire,Normal,normal damage,normal damage,yes,Pedro Dañobeytia
+T08-Water-Normal,Water,Normal,normal damage,normal damage,yes,Pedro Dañobeytia
+T02-Fighting-Electric,Fighting,Electric,normal damage,normal damage,yes,Pedro Dañobeytia
+T01-Electric-Ground,Electric,Ground,no effect,no effect,yes,Pedro Dañobeytia
+T04-Bug-Poison,Bug,Poison,super effective,super effective,yes,Pedro Dañobeytia
+T06-Bug-Normal,Bug,Normal,normal damage,normal damage,yes,Pedro Dañobeytia
+T03-Normal-Ghost,Normal,Ghost,no effect,no effect,yes,Pedro Dañobeytia
+T08-Fire-Psychic,Fire,Psychic,normal damage,normal damage,yes,Daniel González
+T01-Flying-Grass,Flying,Grass,super effective,super effective,yes,Daniel González
+T04-Bug-Ice,Bug,Ice,normal damage,normal damage,yes,Daniel González
+T06-Ice-Ice,Ice,Ice,not very effective,not very effective,yes,Daniel González
+T06-Flying-Flying,Flying,Flying,normal damage,normal damage,yes,Daniel González
+T08-Fire-Ice,Fire,Ice,super effective,super effective,yes,Daniel González
+V01-Fighting-Flying,Fighting,Flying,not very effective,not very effective,yes,Daniel González
+T03-Bug-Ground,Bug,Ground,normal damage,normal damage,yes,Daniel González
+T07-Rock-Fire,Rock,Fire,super effective,super effective,yes,Daniel González
+T09-Grass-Poison,Grass,Poison,not very effective,not very effective,yes,Daniel González
+V02-Rock-Fire,Rock,Fire,super effective,super effective,yes,Daniel González
+T10-Ground-Grass,Ground,Grass,not very effective,not very effective,yes,Daniel González
+T06-Water-Ground,Water,Ground,super effective,super effective,yes,Daniel González
+T03-Flying-Bug,Flying,Bug,super effective,super effective,yes,Daniel González
+V02-Electric-Fire,Electric,Fire,normal damage,normal damage,yes,Daniel González
+T08-Poison-Bug,Poison,Bug,super effective,super effective,yes,Daniel González
+V02-Grass-Grass,Grass,Grass,not very effective,not very effective,yes,Daniel González
+T01-Bug-Fighting,Bug,Fighting,not very effective,not very effective,yes,Daniel González
+T03-Fighting-Ghost,Fighting,Ghost,no effect,no effect,yes,Daniel González
+V02-Water-Ice,Water,Ice,normal damage,normal damage,yes,Daniel González

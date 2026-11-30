@@ -54,10 +54,13 @@ def _done(path: Path) -> set:
 
 
 def run(llm, set_name: str, n: int = 50, systems: Iterable[str] = ALL_SYSTEMS,
-        out: Path = OUT, progress: bool = True) -> Path:
+        out: Path = OUT, progress: bool = True, decider=None, seed=None) -> Path:
+    """decider / seed: los usa el D4 (d4/evaluate.py) para sus sistemas y su conjunto nuevo."""
+    decider = decider or decide
+    seed = SETS[set_name] if seed is None else seed
     out_dir = Path(out) / set_name
     (out_dir / "traces").mkdir(parents=True, exist_ok=True)
-    cases = generate_cases(n, SETS[set_name])
+    cases = generate_cases(n, seed)
     for case in cases:
         assert oracle_action(case) == case["reference_action"], case["case_id"]
     (out_dir / "cases.json").write_text(json.dumps(cases, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -75,7 +78,7 @@ def run(llm, set_name: str, n: int = 50, systems: Iterable[str] = ALL_SYSTEMS,
             it = tqdm(todo, desc=f"{set_name}:{name}", unit="estado") if (progress and tqdm) else todo
             with (out_dir / "traces" / f"{name}.jsonl").open("a", encoding="utf-8") as traces:
                 for case in it:
-                    d = decide(llm, name, public_view(case))
+                    d = decider(llm, name, public_view(case))
                     row = score_row(case, d)
                     messages = row["trace"].pop("messages", None)
                     if messages is not None:
@@ -92,7 +95,7 @@ def run(llm, set_name: str, n: int = 50, systems: Iterable[str] = ALL_SYSTEMS,
     meta["sessions"].append({"systems": list(systems), "wall_clock_seconds": round(time.time() - started, 1),
                              "finished_at": time.strftime("%Y-%m-%d %H:%M:%S"),
                              "llm_calls": dict(getattr(llm, "calls", {}))})
-    meta.update({"set": set_name, "seed": SETS[set_name], "n_states": n,
+    meta.update({"set": set_name, "seed": seed, "n_states": n,
                  "model": {k: v for k, v in described.items() if k != "calls"} or meta.get("model")})
     meta_path.write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
     return out_dir

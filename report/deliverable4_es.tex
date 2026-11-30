@@ -1,0 +1,183 @@
+% ============================================================================
+% Deliverable 4 - Generative Artificial Intelligence (580694), Primavera 2026
+% Documento tecnico: UNA pagina vertical.
+%
+% Las cifras NO se escriben a mano: salen de results_d4/, d4/training/ y d4/data/ via
+%     python -m d4.report results_d4 && python report/fill_d4.py
+% que genera report/d4_numbers.tex. Compilar:  pdflatex deliverable4_es.tex (x2)
+% ============================================================================
+\newcommand{\EQUIPO}{Pedro Dañobeytia \textbullet\ Rafael Fernández \textbullet\ Cristian González \textbullet\ Daniel González}
+\newcommand{\REPO}{github.com/Rafaefe/AIBattlesInPokemon}
+\newcommand{\VIDEO}{\texttt{https://youtu.be/lVBVokye1EE}}
+
+\documentclass[10pt,a4paper]{extarticle}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.7cm,top=0.5cm,bottom=0.4cm]{geometry}
+\usepackage{helvet}\renewcommand{\familydefault}{\sfdefault}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{amssymb}
+\usetikzlibrary{arrows.meta,positioning}
+
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \tolerance=3000 \emergencystretch=2.5em
+
+\definecolor{navy}{HTML}{16314F}
+\definecolor{steel}{HTML}{3C5A80}
+\definecolor{amber}{HTML}{B45309}
+\definecolor{crimson}{HTML}{9B1C1C}
+\definecolor{teal}{HTML}{0F766E}
+\definecolor{rule}{HTML}{C9D2DE}
+\definecolor{note}{HTML}{FDF3D8}
+\definecolor{mint}{HTML}{E6F4F1}
+\definecolor{rose}{HTML}{FBE9E7}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.4mm}
+\setlength{\columnsep}{5mm}
+\setlength{\multicolsep}{1pt}
+\setlength{\tabcolsep}{3pt}
+\pagestyle{empty}
+
+\newcommand{\ph}[1]{\colorbox{yellow!60}{\textcolor{black}{\textbf{#1}}}}
+\input{d4_numbers.tex}
+
+\newcommand{\heading}[1]{%
+  \par\vspace{0.8mm}\noindent
+  {\color{navy}\bfseries\MakeUppercase{#1}}\par\vspace{0.2mm}
+  {\color{amber}\hrule height 0.8pt}\vspace{0.6mm}\noindent\ignorespaces}
+\newtcolorbox{keybox}[1]{colback=note,colframe=amber,boxrule=0.6pt,left=1.2mm,right=1.2mm,top=0.6mm,bottom=0.6mm,arc=1mm,
+  before skip=1mm,after skip=0.6mm,fonttitle=\bfseries,coltitle=white,colbacktitle=amber,title={#1}}
+\newtcolorbox{failbox}[1]{colback=white,colframe=crimson,boxrule=0.6pt,left=1.2mm,right=1.2mm,top=0.6mm,bottom=0.6mm,arc=1mm,
+  before skip=1mm,after skip=0.6mm,fonttitle=\bfseries,coltitle=white,colbacktitle=crimson,title={#1}}
+\setlist[itemize]{leftmargin=3mm,itemsep=0.2mm,topsep=0.3mm,parsep=0pt}
+
+\begin{document}
+\small
+
+% ================================================================ CABECERA ==
+\begin{tcolorbox}[colback=navy,colframe=navy,boxrule=0pt,left=2.5mm,right=2.5mm,top=1.2mm,bottom=1.2mm,arc=1mm,after skip=1mm]
+{\color{white}\bfseries\large Deliverable 4: ajuste fino del Analista de tipos}\hfill
+{\color{white!80}\footnotesize Deliverable 4 \textbullet\ GenAI (580694) \textbullet\ UdeC}\\[0.6mm]
+{\footnotesize\color{white!85}Equipo:} {\footnotesize\bfseries\color{white}\EQUIPO}\hfill
+{\footnotesize\color{white!85}Repo:} {\footnotesize\color{white}\texttt{\REPO}}\par
+{\footnotesize\color{white!85}Adaptador:} {\footnotesize\color{white}\texttt{huggingface.co/\hfRepo}} {\scriptsize\color{white!70}(commit \texttt{\hfCommit})}\hfill
+{\footnotesize\color{white!85}Video:} {\footnotesize\color{white}\VIDEO}
+\end{tcolorbox}
+
+% ================================================================== GRAFO ==
+{\centering
+\begin{tikzpicture}[font=\footnotesize,
+  agent/.style={draw=teal,fill=mint,line width=0.9pt,rounded corners=2pt,align=center,inner sep=2.5pt,minimum height=12mm,minimum width=29mm},
+  ftagent/.style={agent,draw=crimson,fill=rose,line width=1.8pt},
+  gone/.style={draw=black!35,dashed,text=black!45,rounded corners=1pt,align=center,inner sep=2pt,font=\scriptsize},
+  tool/.style={draw=amber,fill=note,rounded corners=1pt,align=center,inner sep=2pt,minimum height=8.5mm},
+  io/.style={draw=navy,fill=white,rounded corners=1pt,align=center,inner sep=2pt,minimum height=7.5mm,font=\footnotesize\bfseries},
+  arr/.style={-{Stealth[length=1.6mm]},line width=0.6pt,draw=navy},
+  lbl/.style={font=\scriptsize,fill=white,inner sep=0.7pt,align=center}]
+\node[io] (env) {Estado};
+\node[agent,right=10mm of env] (co) {\textbf{COORDINADOR}\\{\scriptsize modelo base}\\{\scriptsize\texttt{coordinator.v2.md}}};
+\node[ftagent,right=44mm of co] (an) {\textbf{ANALISTA DE TIPOS}\\{\scriptsize\bfseries\color{crimson}AJUSTADO: base + LoRA}\\{\scriptsize\texttt{analyst.v3.md}}};
+\node[gone,right=10mm of an] (old) {D3: \texttt{type\_lookup} + Verificador\\(52,8 llamadas/estado)\\ya no se usan};
+\node[tool,below=7mm of co] (calc) {\textbf{calculadora}\\{\scriptsize pot.$\times$prec.$\times$STAB$\times$ef.}};
+\node[io,left=10mm of calc] (out) {MOVE\_N};
+\node[font=\Large\bfseries,text=crimson,anchor=south east] at (an.north east) {$\bigstar$};
+\draw[arr] (env) -- (co);
+\draw[arr] ([yshift=2mm]co.east) -- node[lbl,above]{(tipo mov., tipo rival) del PLAN} ([yshift=2mm]an.west);
+\draw[arr] ([yshift=-2mm]an.west) -- node[lbl,below]{frase $\to\times$2/1/\textonehalf/0, de memoria} ([yshift=-2mm]co.east);
+\draw[arr,draw=black!35,dashed] (an.east) -- (old.west);
+\draw[arr] ([xshift=-3mm]co.south) -- node[lbl,left]{efectividades} ([xshift=-3mm]calc.north);
+\draw[arr] ([xshift=3mm]calc.north) -- node[lbl,right]{tabla ordenada} ([xshift=3mm]co.south);
+\draw[arr,draw=crimson,line width=0.7pt] (calc.west) -- node[lbl,above,text=crimson]{\textbf{PARADA}} (out.east);
+\node[draw=crimson,dashed,rounded corners=1pt,font=\scriptsize,text=crimson,right=12mm of calc,align=left,inner sep=2pt]
+  {Juez: tabla Gen I de \texttt{d2/ground\_truth.py}; solo eval\'ua y etiqueta los datos.\\Ning\'un agente la importa en ejecuci\'on (test).};
+\end{tikzpicture}\par}
+{\centering\scriptsize $\bigstar$ = agente ajustado. Mismo \texttt{Qwen/Qwen2.5-1.5B-Instruct} en todos los agentes; solo el Analista activa el adaptador LoRA (un modelo en memoria, adaptador encendido/apagado por agente). Greedy, salida restringida.\par}
+
+\hspace{1cm}
+\begin{multicols}{2}
+% ============================================================ 1. CONTINUIDAD
+\heading{1. Continuidad y elecci\'on del agente}
+\textbf{Misma tarea y criterio} (D1--D3): estado $\to$ \texttt{MOVE\_N}; correcto = m\'aximo de potencia$\times$precisi\'on$\times$STAB$\times$efectividad Gen I. \textbf{Mismo fallo:} el D2 mostr\'o que Qwen2.5-1.5B \emph{no sabe} la tabla de tipos (``normal damage'' en el 87\,\% de los pares). El D3 lo esquiv\'o con recuperaci\'on: el modelo pas\'o a \emph{leer} la tabla, no a saberla.
+
+\textbf{Por qu\'e el Analista} (trazas del D3, 100 estados): 16 de los 23 fallos del sistema completo vienen de un \emph{hecho de tipo} err\'oneo, que es la salida del Analista; de memoria acert\'o el 31,9\,\% de los hechos (responder siempre $\times$1 da 66,1\,\%).
+\textbf{Por qu\'e ajuste fino y no m\'as prompting:} lo que falta es \emph{conocimiento}, no formato. Cambiar el prompt cambi\'o la respuesta \emph{constante}, no el hecho: n\'umeros (S1: ``0.5'' en 122/122), palabras (S2: ``normal damage'' 87\,\%), v1$\to$v2 del D3. Lo \'unico que funcion\'o fue poner la tabla en el contexto, y cost\'o 52,8 llamadas por estado y errores nuevos de lectura (el bucle Verificador da\~n\'o 46 hechos). El ajuste fino escribe los 196 hechos en los pesos: una llamada por hecho, sin nota ni Verificador.
+
+% ============================================================ 2. DATOS
+\heading{2. Datos de entrenamiento}
+\begin{itemize}
+\item \textbf{Fuente y tama\~no:} los 14$\times$14 = 196 pares (atacante, defensor) $\times$ \nTrainTpl\ redacciones = \textbf{\nTrain\ pares entrada/salida} (\nSE\ super effective, \nND\ normal damage, \nNVE\ not very effective, \nNE\ no effect). Validaci\'on: \nVal\ con \nValTpl\ redacciones no vistas.
+\item \textbf{Etiquetas:} regla determinista desde la tabla Gen I (multiplicador $\to$ frase del juego). \textbf{Ning\'un modelo gener\'o salidas.} Revisi\'on a mano de una muestra estratificada de \nHand\ ejemplos contra una tabla Gen I externa: \nHandAgree/\nHandChecked\ coinciden (\texttt{d4/data/hand\_check\_sample.csv}).
+\item \textbf{Separaci\'on de la evaluaci\'on:} los datos no contienen estados (la unidad evaluada); la pregunta exacta que el sistema le hace al Analista no est\'a en los datos (test); 50 estados \textbf{nuevos} del D4 (semilla 20261128) fijados antes de entrenar. La tabla es un universo cerrado: los pares de la evaluaci\'on est\'an en el entrenamiento con otras palabras, a prop\'osito (el objetivo es que el agente \emph{sepa} la tabla).
+\end{itemize}
+
+% ============================================================ 3. ENTRENAMIENTO
+\heading{3. Entrenamiento}
+{\scriptsize LoRA $r{=}\loraR$, $\alpha{=}\loraAlpha$, dropout \loraDrop\ en q,k,v,o,gate,up,down (\nTrainable\,M par\'ametros, \pctTrainable\,\%); \epochs\ \'epocas (\steps\ pasos), lr $\lr$ con warmup 5\,\% + coseno, batch \batch\ (micro-batches de 4 con acumulaci\'on), AdamW, fp32, semilla \seed. P\'erdida solo en los tokens de la respuesta. \textbf{\gpu, \trainMin\ min} (\libs).\par}
+\vspace{0.5mm}
+{\centering\includegraphics[width=0.93\linewidth]{../d4/training/loss_curve.png}\par}
+{\scriptsize P\'erdida de entrenamiento \lossStart\,$\to$\,\lossEnd; validaci\'on \valStart\,$\to$\,\valEnd. Exactitud en las redacciones de validaci\'on: \valAccStart\,\%\,$\to$\,\valAccEnd\,\%.\par}
+
+\columnbreak
+% ============================================================ RESULTADO
+\begin{keybox}{Resultado en breve}
+Los pesos nuevos le dan al Analista lo que el prompting no le dio: \textbf{\factsFt/196 hechos} con una pregunta que no vio (base: \factsBase/196, por debajo de responder siempre $\times$1). El \emph{mismo} sistema pasa de \accMemA\,\% con el Analista base a \textbf{\accFtA\,\%} en \nAll\ estados (gana/pierde \winMemA/\lossMemA, $p{=}\pMemA$) y a \accFtT\,\% en los 50 estados nuevos del D4. Iguala o supera al D3 (\accFullA\,\%; \winFullA/\lossFullA, $p{=}\pFullA$, no significativo) sin nota ni Verificador: \callsFt\ llamadas por estado en vez de \callsFull, y \secsFt\,s en vez de \secsFull\,s.
+\end{keybox}
+
+% ============================================================ 4. RESULTADOS
+\heading{4. Evidencia: mismos estados, mismo criterio}
+{\centering\scriptsize
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+& \textbf{50 D1} & \textbf{50 D2} & \textbf{50 D4} & \textbf{\nAll\ [IC 95\%]} & \textbf{llam.}\\
+\midrule
+D1: B0 prompt directo & \accBaseO & \accBaseH & \accBaseT & \accBaseA\ [\ciBaseA] & \callsBase\\
+D2: S2 descomposici\'on & \accStwoO & \accStwoH & \accStwoT & \accStwoA\ [\ciStwoA] & \callsStwo\\
+D3: agentes + RAG + Verif. & \accFullO & \accFullH & \accFullT & \accFullA\ [\ciFullA] & \callsFull\\
+\textbf{D4: Analista ajustado} & \textbf{\accFtO} & \textbf{\accFtH} & \textbf{\accFtT} & \textbf{\accFtA}\ [\ciFtA] & \callsFt\\
+\midrule
+\emph{Control:} D4 con Analista base & \accMemO & \accMemH & \accMemT & \accMemA\ [\ciMemA] & \callsMem\\
+H sin modelo (ignora tipos) & \accHeurO & \accHeurH & \accHeurT & \accHeurA\ [\ciHeurA] & 0\\
+\bottomrule
+\end{tabular}\par}
+{\scriptsize Exactitud (\%). Columnas: los 50 estados del D1 (semilla 20260830), los 50 nuevos del D2 (20260927) y 50 \textbf{nuevos del D4} (20261128), nunca usados para ajustar nada. El control es el \emph{mismo} sistema y prompt con el Analista base: aisla el efecto de los pesos. McNemar, D4 vs control: \nAll\ estados \winMemA/\lossMemA\ ($p{=}\pMemA$); solo los 50 del D4 \winMemT/\lossMemT\ ($p{=}\pMemT$). D4 vs D3: \winFullA/\lossFullA\ ($p{=}\pFullA$); vs H: \winHeurA/\lossHeurA\ ($p{=}\pHeurA$).\par}
+
+% ============================================================ 5. EL AGENTE SOLO
+\heading{5. El Analista solo: 196 pares, pregunta no vista}
+{\centering\scriptsize
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Analista} & \textbf{correctos} & \textbf{$\times$2} & \textbf{$\times$1} & \textbf{$\times$\textonehalf} & \textbf{$\times$0}\\
+\midrule
+base & \factsBase/196 (\factsPctBase\,\%) & \factsBaseTwo & \factsBaseOne & \factsBaseHalf & \factsBaseZero\\
+\textbf{ajustado} & \textbf{\factsFt/196 (\factsPctFt\,\%)} & \factsFtTwo & \factsFtOne & \factsFtHalf & \factsFtZero\\
+\bottomrule
+\end{tabular}\par}
+{\scriptsize Responder siempre ``normal damage'' acierta \factsAlwaysOne\,\%. En los \nAll\ estados el Analista ajustado dio \nFacts\ hechos: \factsRightFt\,\% correctos (control \factsRightMem\,\%, D3 con nota \factsRightFull\,\%); frente al control corrige \fixedFt\ y da\~na \brokenFt.\par}
+
+% ============================================================ 6. FALLO
+\begin{failbox}{6. Caso de fallo: estado holdout:11 (EASY)}
+\footnotesize Rival Water; el \'optimo es Thunder (Electric, score 168). El Analista ajustado respondi\'o Electric$\to$Water ``not very effective'' (Gen I: $\times$2) con P$\,{=}\,$0{,}43, cuando en los hechos que aprendi\'o su P supera 0{,}99. Thunder qued\'o en 42 y el sistema eligi\'o Psybeam (65): pierde el 61\,\% del score (\texttt{traces/d4\_fail\_holdout11\_agents\_ft.json}; el control acert\'o). \textbf{Por qu\'e:} es uno de los \nWrongFt\ pares que el adaptador no fij\'o; 5 de ellos son $\times$2 respondidos como $\times$\textonehalf, y en la fila de Electric las dos listas tienen tipos vecinos (\,$\times$2: Water, Flying; $\times$\textonehalf: Electric, Grass). Como Thunder/Thunderbolt contra Water aparece seguido, este \emph{solo} hecho causa 5 de los \nFailFt\ fallos. La p\'erdida de validaci\'on segu\'ia bajando al final: con m\'as \'epocas probablemente se fija. Fallos del ajustado: \nFailFt\ (\failCauses); control: \nFailMem.
+\end{failbox}
+
+% ============================================================ 7. LIMITES
+\heading{7. L\'imites}
+\begin{itemize}
+\item \textbf{Memoriza, no razona:} el adaptador sabe los 196 pares de la Gen I y nada m\'as; un tipo o una generaci\'on nueva exigir\'ia reentrenar (la recuperaci\'on del D3 solo exig\'ia cambiar la nota).
+\item \textbf{El ajuste fino arregla el hecho, no la decisi\'on:} 16 de los \nFailFt\ fallos son del Coordinador (plan incompleto o se aparta del m\'aximo), que sigue con el modelo base; es el siguiente agente a ajustar.
+\item \textbf{D4 vs D3 no es significativo} ($p{=}\pFullA$): la ganancia frente al D3 es de costo (\callsFt\ vs \callsFull\ llamadas), no de exactitud demostrada.
+\item Como en D1--D3, solo da\~no inmediato: no usa HP, velocidad ni estados alterados.
+\end{itemize}
+\end{multicols}
+
+\vspace{-1mm}
+{\centering\scriptsize\color{black!70}Reproducir: \texttt{python -m d4.data} \textbullet\ \texttt{python -m d4.train -{}-push <repo>} \textbullet\ \texttt{python -m d4.evaluate -{}-adapter \hfRepo} \textbullet\ \texttt{python -m d4.demo -{}-adapter \hfRepo} \textbullet\ Colab: \texttt{notebooks/D4\_colab.ipynb}\par}
+\end{document}

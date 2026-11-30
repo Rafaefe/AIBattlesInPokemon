@@ -1,0 +1,2628 @@
+[
+  {
+    "case_id": 40,
+    "difficulty": "HARD",
+    "player_hp_percent": 70,
+    "player_speed": 120,
+    "player_types": [
+      "Fire",
+      "Rock"
+    ],
+    "enemy_hp_percent": 30,
+    "enemy_speed": 115,
+    "enemy_types": [
+      "Ice",
+      "Psychic"
+    ],
+    "moves": [
+      {
+        "name": "Water Gun",
+        "type": "Water",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 24
+      },
+      {
+        "name": "BubbleBeam",
+        "type": "Water",
+        "power": 65,
+        "accuracy": 100,
+        "pp": 35
+      },
+      {
+        "name": "Thunder",
+        "type": "Electric",
+        "power": 120,
+        "accuracy": 70,
+        "pp": 6
+      },
+      {
+        "name": "Take Down",
+        "type": "Normal",
+        "power": 90,
+        "accuracy": 85,
+        "pp": 12
+      }
+    ],
+    "reference_action": "MOVE_3",
+    "reference_scores": [
+      40.0,
+      65.0,
+      84.0,
+      76.5
+    ],
+    "best_vs_second_ratio": 1.098
+  },
+  {
+    "case_id": 37,
+    "difficulty": "HARD",
+    "player_hp_percent": 62,
+    "player_speed": 108,
+    "player_types": [
+      "Bug",
+      "Electric"
+    ],
+    "enemy_hp_percent": 61,
+    "enemy_speed": 79,
+    "enemy_types": [
+      "Ground",
+      "Rock"
+    ],
+    "moves": [
+      {
+        "name": "Slash",
+        "type": "Normal",
+        "power": 70,
+        "accuracy": 100,
+        "pp": 33
+      },
+      {
+        "name": "BubbleBeam",
+        "type": "Water",
+        "power": 65,
+        "accuracy": 100,
+        "pp": 28
+      },
+      {
+        "name": "Body Slam",
+        "type": "Normal",
+        "power": 85,
+        "accuracy": 100,
+        "pp": 17
+      },
+      {
+        "name": "Razor Leaf",
+        "type": "Grass",
+        "power": 55,
+        "accuracy": 95,
+        "pp": 14
+      }
+    ],
+    "reference_action": "MOVE_2",
+    "reference_scores": [
+      35.0,
+      260.0,
+      42.5,
+      209.0
+    ],
+    "best_vs_second_ratio": 1.244
+  },
+  {
+    "case_id": 43,
+    "difficulty": "HARD",
+    "player_hp_percent": 83,
+    "player_speed": 100,
+    "player_types": [
+      "Electric",
+      "Ground"
+    ],
+    "enemy_hp_percent": 77,
+    "enemy_speed": 115,
+    "enemy_types": [
+      "Normal",
+      "Fighting"
+    ],
+    "moves": [
+      {
+        "name": "Submission",
+        "type": "Fighting",
+        "power": 80,
+        "accuracy": 80,
+        "pp": 14
+      },
+      {
+        "name": "BubbleBeam",
+        "type": "Water",
+        "power": 65,
+        "accuracy": 100,
+        "pp": 6
+      },
+      {
+        "name": "Earthquake",
+        "type": "Ground",
+        "power": 100,
+        "accuracy": 100,
+        "pp": 14
+      },
+      {
+        "name": "Rock Throw",
+        "type": "Rock",
+        "power": 50,
+        "accuracy": 65,
+        "pp": 21
+      }
+    ],
+    "reference_action": "MOVE_3",
+    "reference_scores": [
+      128.0,
+      65.0,
+      150.0,
+      16.25
+    ],
+    "best_vs_second_ratio": 1.172
+  },
+  {
+    "case_id": 26,
+    "difficulty": "MEDIUM",
+    "player_hp_percent": 77,
+    "player_speed": 20,
+    "player_types": [
+      "Poison"
+    ],
+    "enemy_hp_percent": 71,
+    "enemy_speed": 115,
+    "enemy_types": [
+      "Rock"
+    ],
+    "moves": [
+      {
+        "name": "Scratch",
+        "type": "Normal",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 21
+      },
+      {
+        "name": "Lick",
+        "type": "Ghost",
+        "power": 20,
+        "accuracy": 100,
+        "pp": 5
+      },
+      {
+        "name": "Hydro Pump",
+        "type": "Water",
+        "power": 120,
+        "accuracy": 80,
+        "pp": 33
+      },
+      {
+        "name": "Submission",
+        "type": "Fighting",
+        "power": 80,
+        "accuracy": 80,
+        "pp": 13
+      }
+    ],
+    "reference_action": "MOVE_3",
+    "reference_scores": [
+      20.0,
+      20.0,
+      192.0,
+      128.0
+    ],
+    "best_vs_second_ratio": 1.5
+  },
+  {
+    "case_id": 2,
+    "difficulty": "EASY",
+    "player_hp_percent": 95,
+    "player_speed": 29,
+    "player_types": [
+      "Grass"
+    ],
+    "enemy_hp_percent": 18,
+    "enemy_speed": 116,
+    "enemy_types": [
+      "Flying"
+    ],
+    "moves": [
+      {
+        "name": "Ember",
+        "type": "Fire",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 30
+      },
+      {
+        "name": "Earthquake",
+        "type": "Ground",
+        "power": 100,
+        "accuracy": 100,
+        "pp": 11
+      },
+      {
+        "name": "Hydro Pump",
+        "type": "Water",
+        "power": 120,
+        "accuracy": 80,
+        "pp": 23
+      },
+      {
+        "name": "Confusion",
+        "type": "Psychic",
+        "power": 50,
+        "accuracy": 100,
+        "pp": 13
+      }
+    ],
+    "reference_action": "MOVE_3",
+    "reference_scores": [
+      40.0,
+      0.0,
+      96.0,
+      50.0
+    ],
+    "best_vs_second_ratio": 1.92
+  },
+  {
+    "case_id": 25,
+    "difficulty": "MEDIUM",
+    "player_hp_percent": 16,
+    "player_speed": 24,
+    "player_types": [
+      "Electric"
+    ],
+    "enemy_hp_percent": 58,
+    "enemy_speed": 87,
+    "enemy_types": [
+      "Electric"
+    ],
+    "moves": [
+      {
+        "name": "Drill Peck",
+        "type": "Flying",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 28
+      },
+      {
+        "name": "Hydro Pump",
+        "type": "Water",
+        "power": 120,
+        "accuracy": 80,
+        "pp": 25
+      },
+      {
+        "name": "Submission",
+        "type": "Fighting",
+        "power": 80,
+        "accuracy": 80,
+        "pp": 35
+      },
+      {
+        "name": "Scratch",
+        "type": "Normal",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 10
+      }
+    ],
+    "reference_action": "MOVE_2",
+    "reference_scores": [
+      40.0,
+      96.0,
+      64.0,
+      40.0
+    ],
+    "best_vs_second_ratio": 1.5
+  },
+  {
+    "case_id": 22,
+    "difficulty": "MEDIUM",
+    "player_hp_percent": 26,
+    "player_speed": 38,
+    "player_types": [
+      "Water"
+    ],
+    "enemy_hp_percent": 33,
+    "enemy_speed": 21,
+    "enemy_types": [
+      "Fighting"
+    ],
+    "moves": [
+      {
+        "name": "Tackle",
+        "type": "Normal",
+        "power": 35,
+        "accuracy": 95,
+        "pp": 33
+      },
+      {
+        "name": "Mega Punch",
+        "type": "Normal",
+        "power": 80,
+        "accuracy": 85,
+        "pp": 34
+      },
+      {
+        "name": "Razor Leaf",
+        "type": "Grass",
+        "power": 55,
+        "accuracy": 95,
+        "pp": 16
+      },
+      {
+        "name": "Confusion",
+        "type": "Psychic",
+        "power": 50,
+        "accuracy": 100,
+        "pp": 20
+      }
+    ],
+    "reference_action": "MOVE_4",
+    "reference_scores": [
+      33.25,
+      68.0,
+      52.25,
+      100.0
+    ],
+    "best_vs_second_ratio": 1.471
+  },
+  {
+    "case_id": 8,
+    "difficulty": "EASY",
+    "player_hp_percent": 33,
+    "player_speed": 108,
+    "player_types": [
+      "Fighting"
+    ],
+    "enemy_hp_percent": 22,
+    "enemy_speed": 51,
+    "enemy_types": [
+      "Fighting"
+    ],
+    "moves": [
+      {
+        "name": "Lick",
+        "type": "Ghost",
+        "power": 20,
+        "accuracy": 100,
+        "pp": 34
+      },
+      {
+        "name": "Psychic",
+        "type": "Psychic",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 11
+      },
+      {
+        "name": "BubbleBeam",
+        "type": "Water",
+        "power": 65,
+        "accuracy": 100,
+        "pp": 21
+      },
+      {
+        "name": "Water Gun",
+        "type": "Water",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 31
+      }
+    ],
+    "reference_action": "MOVE_2",
+    "reference_scores": [
+      20.0,
+      180.0,
+      65.0,
+      40.0
+    ],
+    "best_vs_second_ratio": 2.769
+  },
+  {
+    "case_id": 24,
+    "difficulty": "MEDIUM",
+    "player_hp_percent": 77,
+    "player_speed": 84,
+    "player_types": [
+      "Fire"
+    ],
+    "enemy_hp_percent": 41,
+    "enemy_speed": 34,
+    "enemy_types": [
+      "Water"
+    ],
+    "moves": [
+      {
+        "name": "Rock Slide",
+        "type": "Rock",
+        "power": 75,
+        "accuracy": 90,
+        "pp": 19
+      },
+      {
+        "name": "Vine Whip",
+        "type": "Grass",
+        "power": 35,
+        "accuracy": 100,
+        "pp": 19
+      },
+      {
+        "name": "Ice Beam",
+        "type": "Ice",
+        "power": 95,
+        "accuracy": 100,
+        "pp": 13
+      },
+      {
+        "name": "Earthquake",
+        "type": "Ground",
+        "power": 100,
+        "accuracy": 100,
+        "pp": 29
+      }
+    ],
+    "reference_action": "MOVE_4",
+    "reference_scores": [
+      67.5,
+      70.0,
+      47.5,
+      100.0
+    ],
+    "best_vs_second_ratio": 1.429
+  },
+  {
+    "case_id": 50,
+    "difficulty": "HARD",
+    "player_hp_percent": 15,
+    "player_speed": 43,
+    "player_types": [
+      "Flying",
+      "Poison"
+    ],
+    "enemy_hp_percent": 80,
+    "enemy_speed": 77,
+    "enemy_types": [
+      "Water",
+      "Fire"
+    ],
+    "moves": [
+      {
+        "name": "Drill Peck",
+        "type": "Flying",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 0
+      },
+      {
+        "name": "ThunderShock",
+        "type": "Electric",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 25
+      },
+      {
+        "name": "Surf",
+        "type": "Water",
+        "power": 95,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Low Kick",
+        "type": "Fighting",
+        "power": 50,
+        "accuracy": 90,
+        "pp": 6
+      }
+    ],
+    "reference_action": "MOVE_3",
+    "reference_scores": [
+      0.0,
+      80.0,
+      95.0,
+      45.0
+    ],
+    "best_vs_second_ratio": 1.188
+  },
+  {
+    "case_id": 48,
+    "difficulty": "HARD",
+    "player_hp_percent": 31,
+    "player_speed": 118,
+    "player_types": [
+      "Poison",
+      "Flying"
+    ],
+    "enemy_hp_percent": 48,
+    "enemy_speed": 97,
+    "enemy_types": [
+      "Psychic",
+      "Electric"
+    ],
+    "moves": [
+      {
+        "name": "Quick Attack",
+        "type": "Normal",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 23
+      },
+      {
+        "name": "Blizzard",
+        "type": "Ice",
+        "power": 120,
+        "accuracy": 90,
+        "pp": 35
+      },
+      {
+        "name": "Hydro Pump",
+        "type": "Water",
+        "power": 120,
+        "accuracy": 80,
+        "pp": 34
+      },
+      {
+        "name": "Rock Throw",
+        "type": "Rock",
+        "power": 50,
+        "accuracy": 65,
+        "pp": 11
+      }
+    ],
+    "reference_action": "MOVE_2",
+    "reference_scores": [
+      40.0,
+      108.0,
+      96.0,
+      32.5
+    ],
+    "best_vs_second_ratio": 1.125
+  },
+  {
+    "case_id": 32,
+    "difficulty": "MEDIUM",
+    "player_hp_percent": 46,
+    "player_speed": 20,
+    "player_types": [
+      "Grass"
+    ],
+    "enemy_hp_percent": 85,
+    "enemy_speed": 108,
+    "enemy_types": [
+      "Electric"
+    ],
+    "moves": [
+      {
+        "name": "Surf",
+        "type": "Water",
+        "power": 95,
+        "accuracy": 100,
+        "pp": 25
+      },
+      {
+        "name": "Low Kick",
+        "type": "Fighting",
+        "power": 50,
+        "accuracy": 90,
+        "pp": 31
+      },
+      {
+        "name": "Thunder",
+        "type": "Electric",
+        "power": 120,
+        "accuracy": 70,
+        "pp": 13
+      },
+      {
+        "name": "Mega Punch",
+        "type": "Normal",
+        "power": 80,
+        "accuracy": 85,
+        "pp": 10
+      }
+    ],
+    "reference_action": "MOVE_1",
+    "reference_scores": [
+      95.0,
+      45.0,
+      42.0,
+      68.0
+    ],
+    "best_vs_second_ratio": 1.397
+  },
+  {
+    "case_id": 18,
+    "difficulty": "MEDIUM",
+    "player_hp_percent": 62,
+    "player_speed": 39,
+    "player_types": [
+      "Rock"
+    ],
+    "enemy_hp_percent": 98,
+    "enemy_speed": 107,
+    "enemy_types": [
+      "Grass"
+    ],
+    "moves": [
+      {
+        "name": "Submission",
+        "type": "Fighting",
+        "power": 80,
+        "accuracy": 80,
+        "pp": 17
+      },
+      {
+        "name": "Surf",
+        "type": "Water",
+        "power": 95,
+        "accuracy": 100,
+        "pp": 25
+      },
+      {
+        "name": "Thunderbolt",
+        "type": "Electric",
+        "power": 95,
+        "accuracy": 100,
+        "pp": 35
+      },
+      {
+        "name": "Rock Slide",
+        "type": "Rock",
+        "power": 75,
+        "accuracy": 90,
+        "pp": 13
+      }
+    ],
+    "reference_action": "MOVE_4",
+    "reference_scores": [
+      64.0,
+      47.5,
+      47.5,
+      101.25
+    ],
+    "best_vs_second_ratio": 1.582
+  },
+  {
+    "case_id": 7,
+    "difficulty": "EASY",
+    "player_hp_percent": 53,
+    "player_speed": 57,
+    "player_types": [
+      "Psychic"
+    ],
+    "enemy_hp_percent": 77,
+    "enemy_speed": 34,
+    "enemy_types": [
+      "Electric"
+    ],
+    "moves": [
+      {
+        "name": "Lick",
+        "type": "Ghost",
+        "power": 20,
+        "accuracy": 100,
+        "pp": 14
+      },
+      {
+        "name": "Thunder",
+        "type": "Electric",
+        "power": 120,
+        "accuracy": 70,
+        "pp": 8
+      },
+      {
+        "name": "Body Slam",
+        "type": "Normal",
+        "power": 85,
+        "accuracy": 100,
+        "pp": 14
+      },
+      {
+        "name": "ThunderShock",
+        "type": "Electric",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 33
+      }
+    ],
+    "reference_action": "MOVE_3",
+    "reference_scores": [
+      20.0,
+      42.0,
+      85.0,
+      20.0
+    ],
+    "best_vs_second_ratio": 2.024
+  },
+  {
+    "case_id": 39,
+    "difficulty": "HARD",
+    "player_hp_percent": 24,
+    "player_speed": 114,
+    "player_types": [
+      "Poison"
+    ],
+    "enemy_hp_percent": 80,
+    "enemy_speed": 86,
+    "enemy_types": [
+      "Normal",
+      "Psychic"
+    ],
+    "moves": [
+      {
+        "name": "Thunderbolt",
+        "type": "Electric",
+        "power": 95,
+        "accuracy": 100,
+        "pp": 23
+      },
+      {
+        "name": "Fire Blast",
+        "type": "Fire",
+        "power": 120,
+        "accuracy": 85,
+        "pp": 31
+      },
+      {
+        "name": "Hydro Pump",
+        "type": "Water",
+        "power": 120,
+        "accuracy": 80,
+        "pp": 0
+      },
+      {
+        "name": "Body Slam",
+        "type": "Normal",
+        "power": 85,
+        "accuracy": 100,
+        "pp": 7
+      }
+    ],
+    "reference_action": "MOVE_2",
+    "reference_scores": [
+      95.0,
+      102.0,
+      0.0,
+      85.0
+    ],
+    "best_vs_second_ratio": 1.074
+  },
+  {
+    "case_id": 3,
+    "difficulty": "EASY",
+    "player_hp_percent": 15,
+    "player_speed": 55,
+    "player_types": [
+      "Water"
+    ],
+    "enemy_hp_percent": 34,
+    "enemy_speed": 99,
+    "enemy_types": [
+      "Rock"
+    ],
+    "moves": [
+      {
+        "name": "Blizzard",
+        "type": "Ice",
+        "power": 120,
+        "accuracy": 90,
+        "pp": 21
+      },
+      {
+        "name": "Confusion",
+        "type": "Psychic",
+        "power": 50,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Strength",
+        "type": "Normal",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 30
+      },
+      {
+        "name": "Body Slam",
+        "type": "Normal",
+        "power": 85,
+        "accuracy": 100,
+        "pp": 11
+      }
+    ],
+    "reference_action": "MOVE_1",
+    "reference_scores": [
+      108.0,
+      50.0,
+      40.0,
+      42.5
+    ],
+    "best_vs_second_ratio": 2.16
+  },
+  {
+    "case_id": 49,
+    "difficulty": "HARD",
+    "player_hp_percent": 89,
+    "player_speed": 31,
+    "player_types": [
+      "Poison"
+    ],
+    "enemy_hp_percent": 99,
+    "enemy_speed": 52,
+    "enemy_types": [
+      "Electric",
+      "Poison"
+    ],
+    "moves": [
+      {
+        "name": "Hydro Pump",
+        "type": "Water",
+        "power": 120,
+        "accuracy": 80,
+        "pp": 8
+      },
+      {
+        "name": "Lick",
+        "type": "Ghost",
+        "power": 20,
+        "accuracy": 100,
+        "pp": 34
+      },
+      {
+        "name": "Surf",
+        "type": "Water",
+        "power": 95,
+        "accuracy": 100,
+        "pp": 29
+      },
+      {
+        "name": "Water Gun",
+        "type": "Water",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 11
+      }
+    ],
+    "reference_action": "MOVE_1",
+    "reference_scores": [
+      96.0,
+      20.0,
+      95.0,
+      40.0
+    ],
+    "best_vs_second_ratio": 1.011
+  },
+  {
+    "case_id": 30,
+    "difficulty": "MEDIUM",
+    "player_hp_percent": 88,
+    "player_speed": 69,
+    "player_types": [
+      "Fire"
+    ],
+    "enemy_hp_percent": 51,
+    "enemy_speed": 80,
+    "enemy_types": [
+      "Bug"
+    ],
+    "moves": [
+      {
+        "name": "Ember",
+        "type": "Fire",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 29
+      },
+      {
+        "name": "Slash",
+        "type": "Normal",
+        "power": 70,
+        "accuracy": 100,
+        "pp": 26
+      },
+      {
+        "name": "Vine Whip",
+        "type": "Grass",
+        "power": 35,
+        "accuracy": 100,
+        "pp": 8
+      },
+      {
+        "name": "Water Gun",
+        "type": "Water",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 11
+      }
+    ],
+    "reference_action": "MOVE_1",
+    "reference_scores": [
+      120.0,
+      70.0,
+      17.5,
+      40.0
+    ],
+    "best_vs_second_ratio": 1.714
+  },
+  {
+    "case_id": 1,
+    "difficulty": "EASY",
+    "player_hp_percent": 43,
+    "player_speed": 90,
+    "player_types": [
+      "Grass"
+    ],
+    "enemy_hp_percent": 79,
+    "enemy_speed": 54,
+    "enemy_types": [
+      "Grass"
+    ],
+    "moves": [
+      {
+        "name": "Earthquake",
+        "type": "Ground",
+        "power": 100,
+        "accuracy": 100,
+        "pp": 14
+      },
+      {
+        "name": "Flamethrower",
+        "type": "Fire",
+        "power": 95,
+        "accuracy": 100,
+        "pp": 25
+      },
+      {
+        "name": "Tackle",
+        "type": "Normal",
+        "power": 35,
+        "accuracy": 95,
+        "pp": 32
+      },
+      {
+        "name": "Water Gun",
+        "type": "Water",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 12
+      }
+    ],
+    "reference_action": "MOVE_2",
+    "reference_scores": [
+      50.0,
+      190.0,
+      33.25,
+      20.0
+    ],
+    "best_vs_second_ratio": 3.8
+  },
+  {
+    "case_id": 29,
+    "difficulty": "MEDIUM",
+    "player_hp_percent": 38,
+    "player_speed": 80,
+    "player_types": [
+      "Normal"
+    ],
+    "enemy_hp_percent": 45,
+    "enemy_speed": 85,
+    "enemy_types": [
+      "Water"
+    ],
+    "moves": [
+      {
+        "name": "Ice Beam",
+        "type": "Ice",
+        "power": 95,
+        "accuracy": 100,
+        "pp": 27
+      },
+      {
+        "name": "Low Kick",
+        "type": "Fighting",
+        "power": 50,
+        "accuracy": 90,
+        "pp": 14
+      },
+      {
+        "name": "Leech Life",
+        "type": "Bug",
+        "power": 20,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Vine Whip",
+        "type": "Grass",
+        "power": 35,
+        "accuracy": 100,
+        "pp": 13
+      }
+    ],
+    "reference_action": "MOVE_4",
+    "reference_scores": [
+      47.5,
+      45.0,
+      20.0,
+      70.0
+    ],
+    "best_vs_second_ratio": 1.474
+  },
+  {
+    "case_id": 9,
+    "difficulty": "EASY",
+    "player_hp_percent": 72,
+    "player_speed": 120,
+    "player_types": [
+      "Fighting"
+    ],
+    "enemy_hp_percent": 23,
+    "enemy_speed": 72,
+    "enemy_types": [
+      "Fighting"
+    ],
+    "moves": [
+      {
+        "name": "Quick Attack",
+        "type": "Normal",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 34
+      },
+      {
+        "name": "Vine Whip",
+        "type": "Grass",
+        "power": 35,
+        "accuracy": 100,
+        "pp": 5
+      },
+      {
+        "name": "Rock Throw",
+        "type": "Rock",
+        "power": 50,
+        "accuracy": 65,
+        "pp": 23
+      },
+      {
+        "name": "Earthquake",
+        "type": "Ground",
+        "power": 100,
+        "accuracy": 100,
+        "pp": 15
+      }
+    ],
+    "reference_action": "MOVE_4",
+    "reference_scores": [
+      40.0,
+      35.0,
+      16.25,
+      100.0
+    ],
+    "best_vs_second_ratio": 2.5
+  },
+  {
+    "case_id": 21,
+    "difficulty": "MEDIUM",
+    "player_hp_percent": 47,
+    "player_speed": 27,
+    "player_types": [
+      "Electric"
+    ],
+    "enemy_hp_percent": 34,
+    "enemy_speed": 56,
+    "enemy_types": [
+      "Fighting"
+    ],
+    "moves": [
+      {
+        "name": "Fire Blast",
+        "type": "Fire",
+        "power": 120,
+        "accuracy": 85,
+        "pp": 27
+      },
+      {
+        "name": "Slash",
+        "type": "Normal",
+        "power": 70,
+        "accuracy": 100,
+        "pp": 35
+      },
+      {
+        "name": "Thunderbolt",
+        "type": "Electric",
+        "power": 95,
+        "accuracy": 100,
+        "pp": 22
+      },
+      {
+        "name": "ThunderShock",
+        "type": "Electric",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 33
+      }
+    ],
+    "reference_action": "MOVE_3",
+    "reference_scores": [
+      102.0,
+      70.0,
+      142.5,
+      60.0
+    ],
+    "best_vs_second_ratio": 1.397
+  },
+  {
+    "case_id": 35,
+    "difficulty": "HARD",
+    "player_hp_percent": 48,
+    "player_speed": 61,
+    "player_types": [
+      "Ghost",
+      "Rock"
+    ],
+    "enemy_hp_percent": 87,
+    "enemy_speed": 21,
+    "enemy_types": [
+      "Fire",
+      "Grass"
+    ],
+    "moves": [
+      {
+        "name": "Water Gun",
+        "type": "Water",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 34
+      },
+      {
+        "name": "Take Down",
+        "type": "Normal",
+        "power": 90,
+        "accuracy": 85,
+        "pp": 29
+      },
+      {
+        "name": "Lick",
+        "type": "Ghost",
+        "power": 20,
+        "accuracy": 100,
+        "pp": 29
+      },
+      {
+        "name": "Psybeam",
+        "type": "Psychic",
+        "power": 65,
+        "accuracy": 100,
+        "pp": 25
+      }
+    ],
+    "reference_action": "MOVE_2",
+    "reference_scores": [
+      40.0,
+      76.5,
+      30.0,
+      65.0
+    ],
+    "best_vs_second_ratio": 1.177
+  },
+  {
+    "case_id": 10,
+    "difficulty": "EASY",
+    "player_hp_percent": 90,
+    "player_speed": 34,
+    "player_types": [
+      "Rock"
+    ],
+    "enemy_hp_percent": 86,
+    "enemy_speed": 27,
+    "enemy_types": [
+      "Fighting"
+    ],
+    "moves": [
+      {
+        "name": "Rock Slide",
+        "type": "Rock",
+        "power": 75,
+        "accuracy": 90,
+        "pp": 23
+      },
+      {
+        "name": "Fire Blast",
+        "type": "Fire",
+        "power": 120,
+        "accuracy": 85,
+        "pp": 35
+      },
+      {
+        "name": "Low Kick",
+        "type": "Fighting",
+        "power": 50,
+        "accuracy": 90,
+        "pp": 16
+      },
+      {
+        "name": "Lick",
+        "type": "Ghost",
+        "power": 20,
+        "accuracy": 100,
+        "pp": 22
+      }
+    ],
+    "reference_action": "MOVE_2",
+    "reference_scores": [
+      50.625,
+      102.0,
+      45.0,
+      20.0
+    ],
+    "best_vs_second_ratio": 2.015
+  },
+  {
+    "case_id": 41,
+    "difficulty": "HARD",
+    "player_hp_percent": 99,
+    "player_speed": 31,
+    "player_types": [
+      "Fire",
+      "Normal"
+    ],
+    "enemy_hp_percent": 44,
+    "enemy_speed": 47,
+    "enemy_types": [
+      "Fighting",
+      "Water"
+    ],
+    "moves": [
+      {
+        "name": "Razor Leaf",
+        "type": "Grass",
+        "power": 55,
+        "accuracy": 95,
+        "pp": 21
+      },
+      {
+        "name": "Rock Throw",
+        "type": "Rock",
+        "power": 50,
+        "accuracy": 65,
+        "pp": 13
+      },
+      {
+        "name": "Scratch",
+        "type": "Normal",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 16
+      },
+      {
+        "name": "Mega Punch",
+        "type": "Normal",
+        "power": 80,
+        "accuracy": 85,
+        "pp": 30
+      }
+    ],
+    "reference_action": "MOVE_1",
+    "reference_scores": [
+      104.5,
+      16.25,
+      60.0,
+      102.0
+    ],
+    "best_vs_second_ratio": 1.025
+  },
+  {
+    "case_id": 31,
+    "difficulty": "MEDIUM",
+    "player_hp_percent": 79,
+    "player_speed": 35,
+    "player_types": [
+      "Ground"
+    ],
+    "enemy_hp_percent": 79,
+    "enemy_speed": 59,
+    "enemy_types": [
+      "Ghost"
+    ],
+    "moves": [
+      {
+        "name": "BubbleBeam",
+        "type": "Water",
+        "power": 65,
+        "accuracy": 100,
+        "pp": 35
+      },
+      {
+        "name": "Earthquake",
+        "type": "Ground",
+        "power": 100,
+        "accuracy": 100,
+        "pp": 23
+      },
+      {
+        "name": "Blizzard",
+        "type": "Ice",
+        "power": 120,
+        "accuracy": 90,
+        "pp": 22
+      },
+      {
+        "name": "Surf",
+        "type": "Water",
+        "power": 95,
+        "accuracy": 100,
+        "pp": 26
+      }
+    ],
+    "reference_action": "MOVE_2",
+    "reference_scores": [
+      65.0,
+      150.0,
+      108.0,
+      95.0
+    ],
+    "best_vs_second_ratio": 1.389
+  },
+  {
+    "case_id": 34,
+    "difficulty": "MEDIUM",
+    "player_hp_percent": 32,
+    "player_speed": 96,
+    "player_types": [
+      "Flying"
+    ],
+    "enemy_hp_percent": 97,
+    "enemy_speed": 46,
+    "enemy_types": [
+      "Water"
+    ],
+    "moves": [
+      {
+        "name": "Low Kick",
+        "type": "Fighting",
+        "power": 50,
+        "accuracy": 90,
+        "pp": 17
+      },
+      {
+        "name": "Blizzard",
+        "type": "Ice",
+        "power": 120,
+        "accuracy": 90,
+        "pp": 31
+      },
+      {
+        "name": "Surf",
+        "type": "Water",
+        "power": 95,
+        "accuracy": 100,
+        "pp": 29
+      },
+      {
+        "name": "Vine Whip",
+        "type": "Grass",
+        "power": 35,
+        "accuracy": 100,
+        "pp": 28
+      }
+    ],
+    "reference_action": "MOVE_4",
+    "reference_scores": [
+      45.0,
+      54.0,
+      47.5,
+      70.0
+    ],
+    "best_vs_second_ratio": 1.296
+  },
+  {
+    "case_id": 46,
+    "difficulty": "HARD",
+    "player_hp_percent": 48,
+    "player_speed": 21,
+    "player_types": [
+      "Rock",
+      "Flying"
+    ],
+    "enemy_hp_percent": 19,
+    "enemy_speed": 47,
+    "enemy_types": [
+      "Ice",
+      "Water"
+    ],
+    "moves": [
+      {
+        "name": "Razor Leaf",
+        "type": "Grass",
+        "power": 55,
+        "accuracy": 95,
+        "pp": 6
+      },
+      {
+        "name": "Scratch",
+        "type": "Normal",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 35
+      },
+      {
+        "name": "Fire Blast",
+        "type": "Fire",
+        "power": 120,
+        "accuracy": 85,
+        "pp": 12
+      },
+      {
+        "name": "Peck",
+        "type": "Flying",
+        "power": 35,
+        "accuracy": 100,
+        "pp": 13
+      }
+    ],
+    "reference_action": "MOVE_1",
+    "reference_scores": [
+      104.5,
+      40.0,
+      102.0,
+      52.5
+    ],
+    "best_vs_second_ratio": 1.025
+  },
+  {
+    "case_id": 44,
+    "difficulty": "HARD",
+    "player_hp_percent": 21,
+    "player_speed": 59,
+    "player_types": [
+      "Rock"
+    ],
+    "enemy_hp_percent": 95,
+    "enemy_speed": 89,
+    "enemy_types": [
+      "Electric",
+      "Bug"
+    ],
+    "moves": [
+      {
+        "name": "BubbleBeam",
+        "type": "Water",
+        "power": 65,
+        "accuracy": 100,
+        "pp": 6
+      },
+      {
+        "name": "Confusion",
+        "type": "Psychic",
+        "power": 50,
+        "accuracy": 100,
+        "pp": 14
+      },
+      {
+        "name": "Strength",
+        "type": "Normal",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 8
+      },
+      {
+        "name": "Tackle",
+        "type": "Normal",
+        "power": 35,
+        "accuracy": 95,
+        "pp": 34
+      }
+    ],
+    "reference_action": "MOVE_3",
+    "reference_scores": [
+      65.0,
+      50.0,
+      80.0,
+      33.25
+    ],
+    "best_vs_second_ratio": 1.231
+  },
+  {
+    "case_id": 45,
+    "difficulty": "HARD",
+    "player_hp_percent": 89,
+    "player_speed": 58,
+    "player_types": [
+      "Rock",
+      "Water"
+    ],
+    "enemy_hp_percent": 99,
+    "enemy_speed": 21,
+    "enemy_types": [
+      "Normal",
+      "Fighting"
+    ],
+    "moves": [
+      {
+        "name": "Quick Attack",
+        "type": "Normal",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 27
+      },
+      {
+        "name": "Strength",
+        "type": "Normal",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 29
+      },
+      {
+        "name": "Body Slam",
+        "type": "Normal",
+        "power": 85,
+        "accuracy": 100,
+        "pp": 11
+      },
+      {
+        "name": "Leech Life",
+        "type": "Bug",
+        "power": 20,
+        "accuracy": 100,
+        "pp": 24
+      }
+    ],
+    "reference_action": "MOVE_3",
+    "reference_scores": [
+      40.0,
+      80.0,
+      85.0,
+      10.0
+    ],
+    "best_vs_second_ratio": 1.062
+  },
+  {
+    "case_id": 47,
+    "difficulty": "HARD",
+    "player_hp_percent": 29,
+    "player_speed": 116,
+    "player_types": [
+      "Ground"
+    ],
+    "enemy_hp_percent": 46,
+    "enemy_speed": 61,
+    "enemy_types": [
+      "Electric",
+      "Poison"
+    ],
+    "moves": [
+      {
+        "name": "Sludge",
+        "type": "Poison",
+        "power": 65,
+        "accuracy": 100,
+        "pp": 31
+      },
+      {
+        "name": "Drill Peck",
+        "type": "Flying",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 0
+      },
+      {
+        "name": "Mega Punch",
+        "type": "Normal",
+        "power": 80,
+        "accuracy": 85,
+        "pp": 25
+      },
+      {
+        "name": "BubbleBeam",
+        "type": "Water",
+        "power": 65,
+        "accuracy": 100,
+        "pp": 35
+      }
+    ],
+    "reference_action": "MOVE_3",
+    "reference_scores": [
+      32.5,
+      0.0,
+      68.0,
+      65.0
+    ],
+    "best_vs_second_ratio": 1.046
+  },
+  {
+    "case_id": 6,
+    "difficulty": "EASY",
+    "player_hp_percent": 36,
+    "player_speed": 57,
+    "player_types": [
+      "Psychic"
+    ],
+    "enemy_hp_percent": 77,
+    "enemy_speed": 95,
+    "enemy_types": [
+      "Fire"
+    ],
+    "moves": [
+      {
+        "name": "Flamethrower",
+        "type": "Fire",
+        "power": 95,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Leech Life",
+        "type": "Bug",
+        "power": 20,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Earthquake",
+        "type": "Ground",
+        "power": 100,
+        "accuracy": 100,
+        "pp": 6
+      },
+      {
+        "name": "Slash",
+        "type": "Normal",
+        "power": 70,
+        "accuracy": 100,
+        "pp": 15
+      }
+    ],
+    "reference_action": "MOVE_3",
+    "reference_scores": [
+      47.5,
+      10.0,
+      200.0,
+      70.0
+    ],
+    "best_vs_second_ratio": 2.857
+  },
+  {
+    "case_id": 23,
+    "difficulty": "MEDIUM",
+    "player_hp_percent": 83,
+    "player_speed": 75,
+    "player_types": [
+      "Water"
+    ],
+    "enemy_hp_percent": 18,
+    "enemy_speed": 43,
+    "enemy_types": [
+      "Poison"
+    ],
+    "moves": [
+      {
+        "name": "Water Gun",
+        "type": "Water",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 22
+      },
+      {
+        "name": "Razor Leaf",
+        "type": "Grass",
+        "power": 55,
+        "accuracy": 95,
+        "pp": 23
+      },
+      {
+        "name": "ThunderShock",
+        "type": "Electric",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 7
+      },
+      {
+        "name": "Vine Whip",
+        "type": "Grass",
+        "power": 35,
+        "accuracy": 100,
+        "pp": 30
+      }
+    ],
+    "reference_action": "MOVE_1",
+    "reference_scores": [
+      60.0,
+      26.125,
+      40.0,
+      17.5
+    ],
+    "best_vs_second_ratio": 1.5
+  },
+  {
+    "case_id": 11,
+    "difficulty": "EASY",
+    "player_hp_percent": 70,
+    "player_speed": 104,
+    "player_types": [
+      "Ice"
+    ],
+    "enemy_hp_percent": 62,
+    "enemy_speed": 31,
+    "enemy_types": [
+      "Grass"
+    ],
+    "moves": [
+      {
+        "name": "Strength",
+        "type": "Normal",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 6
+      },
+      {
+        "name": "Earthquake",
+        "type": "Ground",
+        "power": 100,
+        "accuracy": 100,
+        "pp": 7
+      },
+      {
+        "name": "Flamethrower",
+        "type": "Fire",
+        "power": 95,
+        "accuracy": 100,
+        "pp": 31
+      },
+      {
+        "name": "Quick Attack",
+        "type": "Normal",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 8
+      }
+    ],
+    "reference_action": "MOVE_3",
+    "reference_scores": [
+      80.0,
+      50.0,
+      190.0,
+      40.0
+    ],
+    "best_vs_second_ratio": 2.375
+  },
+  {
+    "case_id": 19,
+    "difficulty": "MEDIUM",
+    "player_hp_percent": 57,
+    "player_speed": 40,
+    "player_types": [
+      "Flying"
+    ],
+    "enemy_hp_percent": 46,
+    "enemy_speed": 27,
+    "enemy_types": [
+      "Normal"
+    ],
+    "moves": [
+      {
+        "name": "Body Slam",
+        "type": "Normal",
+        "power": 85,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Vine Whip",
+        "type": "Grass",
+        "power": 35,
+        "accuracy": 100,
+        "pp": 9
+      },
+      {
+        "name": "Psybeam",
+        "type": "Psychic",
+        "power": 65,
+        "accuracy": 100,
+        "pp": 6
+      },
+      {
+        "name": "ThunderShock",
+        "type": "Electric",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 17
+      }
+    ],
+    "reference_action": "MOVE_1",
+    "reference_scores": [
+      85.0,
+      35.0,
+      65.0,
+      40.0
+    ],
+    "best_vs_second_ratio": 1.308
+  },
+  {
+    "case_id": 28,
+    "difficulty": "MEDIUM",
+    "player_hp_percent": 69,
+    "player_speed": 104,
+    "player_types": [
+      "Rock"
+    ],
+    "enemy_hp_percent": 66,
+    "enemy_speed": 76,
+    "enemy_types": [
+      "Ground"
+    ],
+    "moves": [
+      {
+        "name": "Confusion",
+        "type": "Psychic",
+        "power": 50,
+        "accuracy": 100,
+        "pp": 12
+      },
+      {
+        "name": "Quick Attack",
+        "type": "Normal",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Submission",
+        "type": "Fighting",
+        "power": 80,
+        "accuracy": 80,
+        "pp": 24
+      },
+      {
+        "name": "Rock Throw",
+        "type": "Rock",
+        "power": 50,
+        "accuracy": 65,
+        "pp": 23
+      }
+    ],
+    "reference_action": "MOVE_3",
+    "reference_scores": [
+      50.0,
+      40.0,
+      64.0,
+      24.375
+    ],
+    "best_vs_second_ratio": 1.28
+  },
+  {
+    "case_id": 36,
+    "difficulty": "HARD",
+    "player_hp_percent": 29,
+    "player_speed": 83,
+    "player_types": [
+      "Ghost"
+    ],
+    "enemy_hp_percent": 43,
+    "enemy_speed": 84,
+    "enemy_types": [
+      "Fighting",
+      "Ghost"
+    ],
+    "moves": [
+      {
+        "name": "Water Gun",
+        "type": "Water",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 30
+      },
+      {
+        "name": "Leech Life",
+        "type": "Bug",
+        "power": 20,
+        "accuracy": 100,
+        "pp": 13
+      },
+      {
+        "name": "Sludge",
+        "type": "Poison",
+        "power": 65,
+        "accuracy": 100,
+        "pp": 22
+      },
+      {
+        "name": "Quick Attack",
+        "type": "Normal",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 10
+      }
+    ],
+    "reference_action": "MOVE_1",
+    "reference_scores": [
+      40.0,
+      5.0,
+      32.5,
+      0.0
+    ],
+    "best_vs_second_ratio": 1.231
+  },
+  {
+    "case_id": 14,
+    "difficulty": "EASY",
+    "player_hp_percent": 25,
+    "player_speed": 88,
+    "player_types": [
+      "Poison"
+    ],
+    "enemy_hp_percent": 44,
+    "enemy_speed": 67,
+    "enemy_types": [
+      "Ghost"
+    ],
+    "moves": [
+      {
+        "name": "Tackle",
+        "type": "Normal",
+        "power": 35,
+        "accuracy": 95,
+        "pp": 26
+      },
+      {
+        "name": "Leech Life",
+        "type": "Bug",
+        "power": 20,
+        "accuracy": 100,
+        "pp": 30
+      },
+      {
+        "name": "Vine Whip",
+        "type": "Grass",
+        "power": 35,
+        "accuracy": 100,
+        "pp": 13
+      },
+      {
+        "name": "Thunderbolt",
+        "type": "Electric",
+        "power": 95,
+        "accuracy": 100,
+        "pp": 6
+      }
+    ],
+    "reference_action": "MOVE_4",
+    "reference_scores": [
+      0.0,
+      10.0,
+      35.0,
+      95.0
+    ],
+    "best_vs_second_ratio": 2.714
+  },
+  {
+    "case_id": 33,
+    "difficulty": "MEDIUM",
+    "player_hp_percent": 17,
+    "player_speed": 43,
+    "player_types": [
+      "Grass"
+    ],
+    "enemy_hp_percent": 52,
+    "enemy_speed": 77,
+    "enemy_types": [
+      "Ice"
+    ],
+    "moves": [
+      {
+        "name": "Ice Beam",
+        "type": "Ice",
+        "power": 95,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Scratch",
+        "type": "Normal",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Vine Whip",
+        "type": "Grass",
+        "power": 35,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Thunder",
+        "type": "Electric",
+        "power": 120,
+        "accuracy": 70,
+        "pp": 9
+      }
+    ],
+    "reference_action": "MOVE_4",
+    "reference_scores": [
+      47.5,
+      40.0,
+      52.5,
+      84.0
+    ],
+    "best_vs_second_ratio": 1.6
+  },
+  {
+    "case_id": 20,
+    "difficulty": "MEDIUM",
+    "player_hp_percent": 65,
+    "player_speed": 86,
+    "player_types": [
+      "Rock"
+    ],
+    "enemy_hp_percent": 71,
+    "enemy_speed": 113,
+    "enemy_types": [
+      "Bug"
+    ],
+    "moves": [
+      {
+        "name": "Psychic",
+        "type": "Psychic",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 19
+      },
+      {
+        "name": "Flamethrower",
+        "type": "Fire",
+        "power": 95,
+        "accuracy": 100,
+        "pp": 22
+      },
+      {
+        "name": "Blizzard",
+        "type": "Ice",
+        "power": 120,
+        "accuracy": 90,
+        "pp": 33
+      },
+      {
+        "name": "Hydro Pump",
+        "type": "Water",
+        "power": 120,
+        "accuracy": 80,
+        "pp": 16
+      }
+    ],
+    "reference_action": "MOVE_2",
+    "reference_scores": [
+      90.0,
+      190.0,
+      108.0,
+      96.0
+    ],
+    "best_vs_second_ratio": 1.759
+  },
+  {
+    "case_id": 38,
+    "difficulty": "HARD",
+    "player_hp_percent": 83,
+    "player_speed": 21,
+    "player_types": [
+      "Psychic"
+    ],
+    "enemy_hp_percent": 24,
+    "enemy_speed": 91,
+    "enemy_types": [
+      "Psychic",
+      "Normal"
+    ],
+    "moves": [
+      {
+        "name": "Low Kick",
+        "type": "Fighting",
+        "power": 50,
+        "accuracy": 90,
+        "pp": 21
+      },
+      {
+        "name": "Leech Life",
+        "type": "Bug",
+        "power": 20,
+        "accuracy": 100,
+        "pp": 33
+      },
+      {
+        "name": "Fire Blast",
+        "type": "Fire",
+        "power": 120,
+        "accuracy": 85,
+        "pp": 29
+      },
+      {
+        "name": "Thunderbolt",
+        "type": "Electric",
+        "power": 95,
+        "accuracy": 100,
+        "pp": 18
+      }
+    ],
+    "reference_action": "MOVE_3",
+    "reference_scores": [
+      45.0,
+      40.0,
+      102.0,
+      95.0
+    ],
+    "best_vs_second_ratio": 1.074
+  },
+  {
+    "case_id": 4,
+    "difficulty": "EASY",
+    "player_hp_percent": 82,
+    "player_speed": 52,
+    "player_types": [
+      "Grass"
+    ],
+    "enemy_hp_percent": 60,
+    "enemy_speed": 84,
+    "enemy_types": [
+      "Grass"
+    ],
+    "moves": [
+      {
+        "name": "Sludge",
+        "type": "Poison",
+        "power": 65,
+        "accuracy": 100,
+        "pp": 18
+      },
+      {
+        "name": "Earthquake",
+        "type": "Ground",
+        "power": 100,
+        "accuracy": 100,
+        "pp": 30
+      },
+      {
+        "name": "Leech Life",
+        "type": "Bug",
+        "power": 20,
+        "accuracy": 100,
+        "pp": 9
+      },
+      {
+        "name": "Low Kick",
+        "type": "Fighting",
+        "power": 50,
+        "accuracy": 90,
+        "pp": 34
+      }
+    ],
+    "reference_action": "MOVE_1",
+    "reference_scores": [
+      130.0,
+      50.0,
+      40.0,
+      45.0
+    ],
+    "best_vs_second_ratio": 2.6
+  },
+  {
+    "case_id": 17,
+    "difficulty": "EASY",
+    "player_hp_percent": 48,
+    "player_speed": 29,
+    "player_types": [
+      "Water"
+    ],
+    "enemy_hp_percent": 68,
+    "enemy_speed": 72,
+    "enemy_types": [
+      "Ghost"
+    ],
+    "moves": [
+      {
+        "name": "Vine Whip",
+        "type": "Grass",
+        "power": 35,
+        "accuracy": 100,
+        "pp": 32
+      },
+      {
+        "name": "Surf",
+        "type": "Water",
+        "power": 95,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Ember",
+        "type": "Fire",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 11
+      },
+      {
+        "name": "Water Gun",
+        "type": "Water",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 27
+      }
+    ],
+    "reference_action": "MOVE_2",
+    "reference_scores": [
+      35.0,
+      142.5,
+      40.0,
+      60.0
+    ],
+    "best_vs_second_ratio": 2.375
+  },
+  {
+    "case_id": 5,
+    "difficulty": "EASY",
+    "player_hp_percent": 55,
+    "player_speed": 104,
+    "player_types": [
+      "Grass"
+    ],
+    "enemy_hp_percent": 66,
+    "enemy_speed": 37,
+    "enemy_types": [
+      "Fighting"
+    ],
+    "moves": [
+      {
+        "name": "Psychic",
+        "type": "Psychic",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 35
+      },
+      {
+        "name": "Earthquake",
+        "type": "Ground",
+        "power": 100,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Ice Beam",
+        "type": "Ice",
+        "power": 95,
+        "accuracy": 100,
+        "pp": 13
+      },
+      {
+        "name": "Low Kick",
+        "type": "Fighting",
+        "power": 50,
+        "accuracy": 90,
+        "pp": 19
+      }
+    ],
+    "reference_action": "MOVE_1",
+    "reference_scores": [
+      180.0,
+      100.0,
+      95.0,
+      45.0
+    ],
+    "best_vs_second_ratio": 1.8
+  },
+  {
+    "case_id": 16,
+    "difficulty": "EASY",
+    "player_hp_percent": 36,
+    "player_speed": 24,
+    "player_types": [
+      "Ice"
+    ],
+    "enemy_hp_percent": 29,
+    "enemy_speed": 98,
+    "enemy_types": [
+      "Rock"
+    ],
+    "moves": [
+      {
+        "name": "Fire Blast",
+        "type": "Fire",
+        "power": 120,
+        "accuracy": 85,
+        "pp": 33
+      },
+      {
+        "name": "Water Gun",
+        "type": "Water",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 19
+      },
+      {
+        "name": "Blizzard",
+        "type": "Ice",
+        "power": 120,
+        "accuracy": 90,
+        "pp": 20
+      },
+      {
+        "name": "Rock Slide",
+        "type": "Rock",
+        "power": 75,
+        "accuracy": 90,
+        "pp": 35
+      }
+    ],
+    "reference_action": "MOVE_3",
+    "reference_scores": [
+      51.0,
+      80.0,
+      162.0,
+      67.5
+    ],
+    "best_vs_second_ratio": 2.025
+  },
+  {
+    "case_id": 27,
+    "difficulty": "MEDIUM",
+    "player_hp_percent": 32,
+    "player_speed": 95,
+    "player_types": [
+      "Grass"
+    ],
+    "enemy_hp_percent": 64,
+    "enemy_speed": 58,
+    "enemy_types": [
+      "Fire"
+    ],
+    "moves": [
+      {
+        "name": "Take Down",
+        "type": "Normal",
+        "power": 90,
+        "accuracy": 85,
+        "pp": 18
+      },
+      {
+        "name": "BubbleBeam",
+        "type": "Water",
+        "power": 65,
+        "accuracy": 100,
+        "pp": 21
+      },
+      {
+        "name": "Scratch",
+        "type": "Normal",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 9
+      },
+      {
+        "name": "Lick",
+        "type": "Ghost",
+        "power": 20,
+        "accuracy": 100,
+        "pp": 20
+      }
+    ],
+    "reference_action": "MOVE_2",
+    "reference_scores": [
+      76.5,
+      130.0,
+      40.0,
+      20.0
+    ],
+    "best_vs_second_ratio": 1.699
+  },
+  {
+    "case_id": 13,
+    "difficulty": "EASY",
+    "player_hp_percent": 78,
+    "player_speed": 37,
+    "player_types": [
+      "Ghost"
+    ],
+    "enemy_hp_percent": 60,
+    "enemy_speed": 73,
+    "enemy_types": [
+      "Psychic"
+    ],
+    "moves": [
+      {
+        "name": "Confusion",
+        "type": "Psychic",
+        "power": 50,
+        "accuracy": 100,
+        "pp": 13
+      },
+      {
+        "name": "Psybeam",
+        "type": "Psychic",
+        "power": 65,
+        "accuracy": 100,
+        "pp": 8
+      },
+      {
+        "name": "Lick",
+        "type": "Ghost",
+        "power": 20,
+        "accuracy": 100,
+        "pp": 26
+      },
+      {
+        "name": "Blizzard",
+        "type": "Ice",
+        "power": 120,
+        "accuracy": 90,
+        "pp": 35
+      }
+    ],
+    "reference_action": "MOVE_4",
+    "reference_scores": [
+      25.0,
+      32.5,
+      0.0,
+      108.0
+    ],
+    "best_vs_second_ratio": 3.323
+  },
+  {
+    "case_id": 12,
+    "difficulty": "EASY",
+    "player_hp_percent": 15,
+    "player_speed": 43,
+    "player_types": [
+      "Water"
+    ],
+    "enemy_hp_percent": 69,
+    "enemy_speed": 86,
+    "enemy_types": [
+      "Ground"
+    ],
+    "moves": [
+      {
+        "name": "Drill Peck",
+        "type": "Flying",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 26
+      },
+      {
+        "name": "Leech Life",
+        "type": "Bug",
+        "power": 20,
+        "accuracy": 100,
+        "pp": 14
+      },
+      {
+        "name": "ThunderShock",
+        "type": "Electric",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 35
+      },
+      {
+        "name": "Rock Slide",
+        "type": "Rock",
+        "power": 75,
+        "accuracy": 90,
+        "pp": 11
+      }
+    ],
+    "reference_action": "MOVE_1",
+    "reference_scores": [
+      80.0,
+      20.0,
+      0.0,
+      33.75
+    ],
+    "best_vs_second_ratio": 2.37
+  },
+  {
+    "case_id": 42,
+    "difficulty": "HARD",
+    "player_hp_percent": 38,
+    "player_speed": 90,
+    "player_types": [
+      "Psychic",
+      "Ground"
+    ],
+    "enemy_hp_percent": 47,
+    "enemy_speed": 113,
+    "enemy_types": [
+      "Electric",
+      "Ghost"
+    ],
+    "moves": [
+      {
+        "name": "Tackle",
+        "type": "Normal",
+        "power": 35,
+        "accuracy": 95,
+        "pp": 25
+      },
+      {
+        "name": "ThunderShock",
+        "type": "Electric",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 28
+      },
+      {
+        "name": "Fire Blast",
+        "type": "Fire",
+        "power": 120,
+        "accuracy": 85,
+        "pp": 25
+      },
+      {
+        "name": "Psybeam",
+        "type": "Psychic",
+        "power": 65,
+        "accuracy": 100,
+        "pp": 29
+      }
+    ],
+    "reference_action": "MOVE_3",
+    "reference_scores": [
+      0.0,
+      20.0,
+      102.0,
+      97.5
+    ],
+    "best_vs_second_ratio": 1.046
+  },
+  {
+    "case_id": 15,
+    "difficulty": "EASY",
+    "player_hp_percent": 87,
+    "player_speed": 59,
+    "player_types": [
+      "Rock"
+    ],
+    "enemy_hp_percent": 52,
+    "enemy_speed": 62,
+    "enemy_types": [
+      "Poison"
+    ],
+    "moves": [
+      {
+        "name": "Thunderbolt",
+        "type": "Electric",
+        "power": 95,
+        "accuracy": 100,
+        "pp": 25
+      },
+      {
+        "name": "ThunderShock",
+        "type": "Electric",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 17
+      },
+      {
+        "name": "Ember",
+        "type": "Fire",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 35
+      },
+      {
+        "name": "Psychic",
+        "type": "Psychic",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 19
+      }
+    ],
+    "reference_action": "MOVE_4",
+    "reference_scores": [
+      95.0,
+      40.0,
+      40.0,
+      180.0
+    ],
+    "best_vs_second_ratio": 1.895
+  }
+]

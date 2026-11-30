@@ -79,9 +79,9 @@ def comparisons(rows: List[Dict]) -> List[Dict]:
 
 # --------------------------------------------------------------- diagnostico --
 
-def agent_diagnostics(rows: List[Dict], cases: Dict) -> Dict[str, Dict]:
+def agent_diagnostics(rows: List[Dict], cases: Dict, systems: Optional[List[str]] = None) -> Dict[str, Dict]:
     out = {}
-    for name in [s for s in ORDER if s.startswith("agents_")]:
+    for name in systems or [s for s in ORDER if s.startswith("agents_")]:
         rs = [r for r in rows if r["strategy"] == name]
         if not rs:
             continue

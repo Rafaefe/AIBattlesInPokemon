@@ -194,6 +194,8 @@ def test_ablations_switch_off_exactly_one_technique():
     single = agents.run_agents(FakeAgentLLM(), case, agents.CONFIGS["no_decomposition"])
     assert not any(m["to"] == "analyst" for m in single.trace["messages"]) and single.llm_calls == 1
     for name, cfg in agents.CONFIGS.items():
+        if name in ("memory", "ft"):                  # sistemas del D4, no ablaciones del D3 (tests/test_d4.py)
+            continue
         off = [k for k in ("rag", "fewshot", "verifier", "decomposition", "ranking") if not getattr(cfg, k)]
         assert len(off) == (0 if name == "full" else 1), name
 

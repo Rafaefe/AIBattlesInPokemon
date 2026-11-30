@@ -1,0 +1,5 @@
+# Deliverable 4: lo del D2/D3 + ajuste fino LoRA. torch NO se fija (se usa el de Colab).
+-r requirements-d2.txt
+peft>=0.13
+huggingface_hub>=0.25
+matplotlib>=3.7
